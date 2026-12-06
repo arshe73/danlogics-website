@@ -1,0 +1,8 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Island from '@/islands/AISolutionsIsland';
+---
+
+<Layout title='AI & Automation Solutions | Danlogics' description='Custom machine learning models, generative AI and intelligent automation systems that optimise operations and drive data-driven decisions.'>
+  <Island client:load pathname={Astro.url.pathname} />
+</Layout>

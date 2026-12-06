@@ -1,0 +1,8 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Island from '@/islands/InitializeIsland';
+---
+
+<Layout title='Start a Project | Danlogics' description='Tell us about your project — type, timeline and engagement model — and the Danlogics team will get back to you within 24 hours.'>
+  <Island client:load pathname={Astro.url.pathname} />
+</Layout>

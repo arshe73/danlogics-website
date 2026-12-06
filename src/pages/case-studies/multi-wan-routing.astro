@@ -1,0 +1,8 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Island from '@/islands/MultiWanRoutingIsland';
+---
+
+<Layout title='Intelligent Multi-WAN Traffic Routing — Case Study | Danlogics' description='Linux kernel-level routing with real-time metrics, automatic WAN failover and QoS-based prioritisation.'>
+  <Island client:load pathname={Astro.url.pathname} />
+</Layout>

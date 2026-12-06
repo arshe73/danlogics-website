@@ -1,0 +1,8 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Island from '@/islands/ProductDesignIsland';
+---
+
+<Layout title='Product Design | Danlogics' description='Strategic UX/UI design and design systems that turn complex technical platforms into intuitive user experiences.'>
+  <Island client:load pathname={Astro.url.pathname} />
+</Layout>

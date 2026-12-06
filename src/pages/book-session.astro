@@ -1,0 +1,8 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Island from '@/islands/BookSessionIsland';
+---
+
+<Layout title='Book a Strategy Session with our CEO | Danlogics' description='Book a 30-minute strategy session with Danlogics CEO M. Arshad Anjum. Direct access — no intermediaries, no sales pitch.'>
+  <Island client:load pathname={Astro.url.pathname} />
+</Layout>

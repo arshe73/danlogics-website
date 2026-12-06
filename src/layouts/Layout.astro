@@ -1,0 +1,72 @@
+---
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** set false on pages that should not appear in search results */
+  index?: boolean;
+}
+
+const { title, description, index = true } = Astro.props;
+const canonical = new URL(Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/$/, ''), Astro.site);
+const ogImage = 'https://cdn.blink.new/screenshots/danlogics-website-23qhwmwi.sites.blink.new-1774246862404.webp';
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Danlogics Enterprise Systems" />
+    <meta name="robots" content={index ? 'index, follow, max-image-preview:large' : 'noindex, follow'} />
+    <meta name="theme-color" content="#0047FF" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Danlogics Enterprise Systems" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@danlogics" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <meta name="geo.region" content="DK-84" />
+    <meta name="geo.placename" content="Copenhagen, Denmark" />
+
+    <!-- Apply the saved theme before first paint (dark by default) -->
+    <script is:inline>
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light') document.documentElement.classList.remove('dark');
+        document.documentElement.style.colorScheme = t === 'light' ? 'light' : 'dark';
+      } catch (e) {}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <noscript>
+      <style>[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}</style>
+    </noscript>
+    <slot />
+  </body>
+</html>

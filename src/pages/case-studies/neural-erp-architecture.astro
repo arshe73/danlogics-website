@@ -1,0 +1,8 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Island from '@/islands/NeuralERPIsland';
+---
+
+<Layout title='Neural ERP Architecture — Case Study | Danlogics' description='How Danlogics built an AI-powered ERP core for a Nordic logistics company: 40% faster processing and real-time visibility across 12 countries.'>
+  <Island client:load pathname={Astro.url.pathname} />
+</Layout>

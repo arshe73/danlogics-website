@@ -1,0 +1,8 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Island from '@/islands/SoftwareEngineeringIsland';
+---
+
+<Layout title='Software Engineering | Danlogics' description='Enterprise-grade custom software, web and mobile apps, backend and API development, and cloud-native solutions built for performance and scale.'>
+  <Island client:load pathname={Astro.url.pathname} />
+</Layout>

@@ -1,0 +1,8 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Island from '@/islands/NotFoundIsland';
+---
+
+<Layout title="Page not found | Danlogics" description="The page you were looking for doesn't exist." index={false}>
+  <Island client:load pathname="/404" />
+</Layout>

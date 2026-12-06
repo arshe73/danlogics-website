@@ -1,0 +1,8 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Island from '@/islands/GlobalSaaSIsland';
+---
+
+<Layout title='Global SaaS Foundation — Case Study | Danlogics' description='A multi-region cloud architecture for a scaling fintech: 250% more user capacity with no latency degradation at peak.'>
+  <Island client:load pathname={Astro.url.pathname} />
+</Layout>
