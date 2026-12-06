@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Brain, Network, Sparkles, Binary, Bot } from 'lucide-react';
+import { Brain, Network, Sparkles, Binary, Bot, ShieldCheck, MapPin } from 'lucide-react';
 
 const capabilities = [
   { 
@@ -27,6 +27,21 @@ const capabilities = [
     icon: Network, 
     title: "Neural Architectures",
     description: "Complex neural network design tailored for enterprise-scale data processing and real-time decision making."
+  },
+  {
+    icon: Sparkles,
+    title: "Cleaning Services",
+    description: "Streamline cleaning operations with smart scheduling, task management, and service tracking to boost efficiency and ensure consistent quality."
+  },
+  {
+    icon: ShieldCheck,
+    title: "Security Services",
+    description: "Manage security teams with shift scheduling, incident reporting, and real-time communication to improve coordination and operational control."
+  },
+  {
+    icon: MapPin,
+    title: "Field-Work Management",
+    description: "Support field teams with job assignment, location tracking, attendance monitoring, and performance insights to boost productivity and visibility."
   },
 ];
 

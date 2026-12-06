@@ -83,13 +83,13 @@ export function Navbar() {
                 alt=""
                 width={160}
                 height={32}
-                style={{ height: '32px', width: 'auto', maxWidth: '160px' }}
+                style={{ height: '32px', width: 'auto', maxWidth: '150px' }}
                 className="object-contain transition-transform duration-500 hover:scale-105 block"
               />
             </Link>
 
             {/* Desktop navigation */}
-            <ul className="hidden lg:flex items-center gap-3 xl:gap-8 relative z-10">
+            <ul className="hidden lg:flex items-center gap-4 xl:gap-8 relative z-10 lg:mx-6">
               {navItems.map((item) => {
                 const [to, hash] = item.href.split('#');
                 return (
@@ -98,7 +98,7 @@ export function Navbar() {
                       to={to}
                       hash={hash}
                       aria-current={isCurrent(item.href) ? 'page' : undefined}
-                      className="text-xs xl:text-[13px] font-bold uppercase tracking-[0.2em] transition-colors relative group whitespace-nowrap text-white/75 hover:text-white focus-visible:text-white"
+                      className="text-xs xl:text-[13px] font-bold uppercase tracking-[0.12em] xl:tracking-[0.2em] transition-colors relative group whitespace-nowrap text-white/75 hover:text-white focus-visible:text-white"
                     >
                       {item.name}
                       <span
@@ -125,7 +125,7 @@ export function Navbar() {
               )}
               <Link
                 to="/initialize"
-                className="px-4 xl:px-7 py-3 bg-primary text-white text-xs font-bold tracking-[0.3em] uppercase rounded-lg transition-all hover:scale-105 active:scale-95 shadow-[0_0_30px_hsla(220,100%,60%,0.3)] flex items-center gap-2 group whitespace-nowrap"
+                className="px-4 xl:px-7 py-3 bg-primary text-white text-xs font-bold tracking-[0.15em] xl:tracking-[0.3em] uppercase rounded-lg transition-all hover:scale-105 active:scale-95 shadow-[0_0_30px_hsla(220,100%,60%,0.3)] flex items-center gap-2 group whitespace-nowrap"
               >
                 Let's Build Something
                 <ArrowRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
