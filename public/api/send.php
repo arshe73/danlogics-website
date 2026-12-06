@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 // Same-site requests only
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if ($origin !== '' && !preg_match('#^https?://(www\.)?danlogics\.com$#i', $origin)) {
+if ($origin !== '' && !preg_match('#^https://([a-z0-9-]+\.)?danlogics\.com$#i', $origin)) {
     respond(403, ['ok' => false, 'error' => 'Forbidden']);
 }
 
