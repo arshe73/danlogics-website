@@ -2,8 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import { Link } from '@/lib/router';
-import { NeuralFlowBackground } from '../ui/NeuralFlowBackground';
-import { IMAGES } from '@/data/images';
+import { CircuitCoreBackground } from '../ui/CircuitCoreBackground';
 
 const words = ['Scalable', 'Intelligent', 'Enterprise', 'Automated'];
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -25,44 +24,16 @@ export function Hero() {
       style={{ backgroundColor: '#050B18' }}
     >
       <div className="absolute inset-0 z-0" aria-hidden="true">
-        <img
-          src={IMAGES.heroBackground}
-          alt=""
-          fetchPriority="high"
-          className="w-full h-full object-cover object-center motion-reduce:!animate-none"
-          style={{ animation: 'heroZoom 12s ease-in-out infinite alternate', minHeight: '100%', minWidth: '100%' }}
-        />
-        <div className="absolute inset-0" style={{ background: 'rgba(5, 11, 24, 0.72)' }} />
         <div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(ellipse at 50% 65%, transparent 20%, rgba(5, 11, 24,0.92) 85%)' }}
+          style={{ background: 'radial-gradient(ellipse at 50% 47%, rgba(77, 179, 230, 0.08) 0%, transparent 55%)' }}
         />
+        <CircuitCoreBackground />
         <div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(circle at 50% 40%, rgba(77, 179, 230, 0.1) 0%, transparent 60%)' }}
-        />
-        <div
-          className="absolute inset-0 sm:hidden"
-          style={{ background: 'radial-gradient(ellipse at center, transparent 35%, rgba(5, 11, 24,0.95) 100%)' }}
+          style={{ background: 'linear-gradient(to bottom, rgba(5, 11, 24, 0.6) 0%, transparent 18%, transparent 78%, #050B18 100%)' }}
         />
       </div>
-
-      {!reduceMotion && <NeuralFlowBackground opacity={0.18} />}
-      <div
-        aria-hidden="true"
-        className="absolute top-[5%] left-[5%] w-[35%] h-[35%] rounded-full pointer-events-none hidden md:block"
-        style={{ background: 'rgba(77, 179, 230,0.06)', filter: 'blur(140px)' }}
-      />
-      <div
-        aria-hidden="true"
-        className="absolute bottom-[5%] right-[5%] w-[35%] h-[35%] rounded-full pointer-events-none hidden md:block"
-        style={{ background: 'rgba(77, 179, 230,0.04)', filter: 'blur(140px)' }}
-      />
-      <div
-        aria-hidden="true"
-        className="absolute top-[20%] left-[10%] w-[60%] h-[30%] rounded-full pointer-events-none sm:hidden"
-        style={{ background: 'rgba(77, 179, 230,0.08)', filter: 'blur(100px)' }}
-      />
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10 w-full">
         <div
