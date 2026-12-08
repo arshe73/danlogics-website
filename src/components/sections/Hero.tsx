@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import { Link } from '@/lib/router';
-import { CircuitCoreBackground } from '../ui/CircuitCoreBackground';
+import { DataTerrainBackground } from '../ui/DataTerrainBackground';
 
 const words = ['Scalable', 'Intelligent', 'Enterprise', 'Automated'];
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -28,7 +28,7 @@ export function Hero() {
           className="absolute inset-0"
           style={{ background: 'radial-gradient(ellipse at 50% 47%, hsl(var(--data) / 0.08) 0%, transparent 55%)' }}
         />
-        <CircuitCoreBackground />
+        <DataTerrainBackground />
         <div
           className="absolute inset-0"
           style={{ background: 'linear-gradient(to bottom, hsl(var(--background) / 0.6) 0%, transparent 18%, transparent 78%, hsl(var(--background)) 100%)' }}
