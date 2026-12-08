@@ -32,8 +32,8 @@ export function Footer() {
             </p>
             <div className="flex gap-3 sm:gap-4">
               {[
-                { icon: Instagram, href: 'https://instagram.com/danlogics', label: 'Instagram' },
-                { icon: Linkedin, href: 'https://www.linkedin.com/company/danlogics', label: 'LinkedIn' },
+                { icon: Instagram, href: 'https://www.instagram.com/dan_logics/', label: 'Instagram' },
+                { icon: Linkedin, href: 'https://www.linkedin.com/company/contact-danlogics/', label: 'LinkedIn' },
                 { icon: Facebook, href: 'https://facebook.com/danlogics', label: 'Facebook' },
                 { icon: Twitter, href: 'https://x.com/danlogics', label: 'X / Twitter' },
               ].map((item, i) => (
@@ -42,7 +42,7 @@ export function Footer() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={item.label}
+                  aria-label={`Danlogics on ${item.label} (opens in a new tab)`}
                   className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl glass-morphism flex items-center justify-center hover:bg-primary transition-all group text-foreground/60 hover:text-white"
                 >
                   <item.icon className="w-4 h-4 sm:w-5 sm:h-5 group-hover:scale-110 transition-transform" />
