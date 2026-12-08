@@ -173,9 +173,9 @@ export default function ProductDesignPage() {
       <section className="py-20 border-y border-foreground/5">
         <div className="container mx-auto px-6 max-w-6xl text-center">
           <h2 className="text-xs font-bold uppercase tracking-[0.4em] text-foreground/60 mb-12">Expertise in Industry Standard Tools</h2>
-          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16 opacity-40 grayscale">
+          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16">
             {tools.map(tool => (
-              <span key={tool} className="text-xl md:text-2xl font-black text-foreground hover:opacity-100 transition-opacity cursor-default">{tool}</span>
+              <span key={tool} className="text-xl md:text-2xl font-black text-muted-foreground hover:text-foreground transition-colors cursor-default">{tool}</span>
             ))}
           </div>
         </div>

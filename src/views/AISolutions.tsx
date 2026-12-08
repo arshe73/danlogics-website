@@ -126,9 +126,9 @@ export default function AISolutionsPage() {
       <section className="py-20 border-y border-foreground/5 bg-foreground/[0.01]">
         <div className="container mx-auto px-6 max-w-6xl text-center">
           <h2 className="text-xs font-bold uppercase tracking-[0.4em] text-foreground/60 mb-12">Engineered with State-of-the-Art Intelligence</h2>
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 opacity-40">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8">
             {technologies.map(tech => (
-              <span key={tech} className="px-6 py-3 rounded-xl border border-foreground/10 text-sm font-bold text-foreground hover:opacity-100 hover:border-primary transition-all cursor-default">{tech}</span>
+              <span key={tech} className="px-6 py-3 rounded-xl border border-foreground/10 text-sm font-bold text-muted-foreground hover:text-foreground hover:border-data/40 transition-all cursor-default">{tech}</span>
             ))}
           </div>
         </div>

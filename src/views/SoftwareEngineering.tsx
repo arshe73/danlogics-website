@@ -263,7 +263,7 @@ export default function SoftwareEngineeringPage() {
                 transition={{ delay: i * 0.1 }}
                 className="text-center p-6"
               >
-                <div className="text-6xl font-black text-foreground/5 mb-4">{phase.step}</div>
+                <div className="text-5xl font-black text-data tabular-nums mb-4">{phase.step}</div>
                 <h3 className="text-lg font-bold text-foreground mb-2">{phase.title}</h3>
                 <p className="text-foreground/60 text-sm">{phase.desc}</p>
               </motion.div>

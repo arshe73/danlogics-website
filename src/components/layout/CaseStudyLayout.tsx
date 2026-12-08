@@ -242,7 +242,7 @@ export function CaseStudyLayout({ data }: Props) {
                 className="grid lg:grid-cols-[120px_1fr] gap-8 py-10 border-t border-foreground/5 group hover:border-primary/20 transition-colors"
               >
                 <div>
-                  <span className="text-6xl font-black text-foreground/5 group-hover:text-link/10 transition-colors leading-none">
+                  <span className="text-5xl font-black text-data tabular-nums transition-colors leading-none">
                     {phase.number}
                   </span>
                 </div>

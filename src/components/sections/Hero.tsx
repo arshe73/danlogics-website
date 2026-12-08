@@ -21,17 +21,17 @@ export function Hero() {
     <section
       aria-labelledby="hero-heading"
       className="relative flex items-center justify-center overflow-hidden transition-colors duration-500 noise-bg min-h-[80svh] sm:min-h-screen"
-      style={{ backgroundColor: '#050B18' }}
+      style={{ backgroundColor: 'hsl(var(--background))' }}
     >
       <div className="absolute inset-0 z-0" aria-hidden="true">
         <div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(ellipse at 50% 47%, rgba(77, 179, 230, 0.08) 0%, transparent 55%)' }}
+          style={{ background: 'radial-gradient(ellipse at 50% 47%, hsl(var(--data) / 0.08) 0%, transparent 55%)' }}
         />
         <CircuitCoreBackground />
         <div
           className="absolute inset-0"
-          style={{ background: 'linear-gradient(to bottom, rgba(5, 11, 24, 0.6) 0%, transparent 18%, transparent 78%, #050B18 100%)' }}
+          style={{ background: 'linear-gradient(to bottom, hsl(var(--background) / 0.6) 0%, transparent 18%, transparent 78%, hsl(var(--background)) 100%)' }}
         />
       </div>
 
@@ -45,13 +45,13 @@ export function Hero() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1, ease }}
             className="inline-flex items-center gap-2 sm:gap-3 px-3 sm:px-5 py-1.5 sm:py-2 rounded-full mb-5 sm:mb-8 md:mb-10"
-            style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.1)', backdropFilter: 'blur(12px)' }}
+            style={{ background: 'hsl(var(--card) / 0.6)', border: '1px solid hsl(var(--border))', backdropFilter: 'blur(12px)' }}
           >
             <div className="relative flex h-2 w-2" aria-hidden="true">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
             </div>
-            <span className="text-[11px] sm:text-xs font-bold tracking-[0.2em] sm:tracking-[0.35em] uppercase" style={{ color: 'rgba(255,255,255,0.8)' }}>
+            <span className="text-[11px] sm:text-xs font-bold tracking-[0.2em] sm:tracking-[0.35em] uppercase" style={{ color: 'hsl(var(--muted-foreground))' }}>
               The Architecture of Intelligence
             </span>
           </motion.div>
@@ -65,7 +65,7 @@ export function Hero() {
             className="text-[clamp(2.6rem,10vw,7rem)] font-black tracking-tight leading-[1.05] mb-5 sm:mb-6 uppercase flex flex-col items-center gap-0"
           >
             <span className="sr-only">Engineering scalable, intelligent, enterprise-grade, automated systems</span>
-            <span aria-hidden="true" style={{ color: '#ffffff', textShadow: '0 2px 32px rgba(0,0,0,0.6)' }}>
+            <span aria-hidden="true" className="text-foreground dark:[text-shadow:0_2px_32px_rgba(0,0,0,0.6)]">
               Engineering
             </span>
             <span aria-hidden="true" className="relative overflow-hidden block" style={{ height: '1.1em', minWidth: '6ch' }}>
@@ -102,7 +102,7 @@ export function Hero() {
           >
             <Link
               to="/initialize"
-              className="group relative w-full sm:w-auto px-7 py-3.5 bg-primary text-data-foreground font-bold rounded-xl transition-all duration-300 hover:shadow-[0_0_28px_rgba(37,99,255,0.55)] hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
+              className="group relative w-full sm:w-auto px-7 py-3.5 bg-primary text-primary-foreground font-bold rounded-xl transition-all duration-300 hover:shadow-[0_0_28px_rgba(37,99,255,0.55)] hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
             >
               <span className="text-xs uppercase tracking-widest">Let's Build Something</span>
               <ArrowRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
@@ -110,7 +110,7 @@ export function Hero() {
             <a
               href="#capabilities"
               className="w-full sm:w-auto px-7 py-3.5 rounded-xl transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
-              style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', backdropFilter: 'blur(12px)', color: '#ffffff' }}
+              style={{ background: 'hsl(var(--card) / 0.6)', border: '1px solid hsl(var(--input))', backdropFilter: 'blur(12px)', color: 'hsl(var(--foreground))' }}
             >
               <span className="text-xs uppercase tracking-widest">Explore Services</span>
               <ChevronRight aria-hidden="true" className="w-4 h-4" />

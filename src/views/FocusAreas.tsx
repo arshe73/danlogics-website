@@ -158,7 +158,7 @@ export default function FocusAreas() {
                 </div>
 
                 {/* Decorative number */}
-                <div className="absolute top-4 right-6 text-foreground/[0.03] font-black text-6xl sm:text-8xl lg:text-9xl select-none pointer-events-none leading-none">
+                <div aria-hidden="true" className="absolute top-4 right-6 text-foreground/[0.04] font-black text-6xl sm:text-8xl lg:text-9xl select-none pointer-events-none leading-none">
                   0{index + 1}
                 </div>
               </motion.div>

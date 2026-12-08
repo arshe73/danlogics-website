@@ -197,7 +197,7 @@ export default function HardwareEngineeringPage() {
               { id: '05', title: 'Deliver', desc: 'Documentation' },
             ].map((step, i) => (
               <div key={step.id} className="relative">
-                <div className="text-6xl font-black text-foreground/5 mb-4">{step.id}</div>
+                <div className="text-5xl font-black text-data tabular-nums mb-4">{step.id}</div>
                 <h3 className="text-lg font-bold text-foreground mb-2 uppercase">{step.title}</h3>
                 <p className="text-foreground/60 text-xs">{step.desc}</p>
                 {i < 4 && <ArrowRight className="hidden md:block absolute top-8 -right-4 w-4 h-4 text-foreground/10" />}

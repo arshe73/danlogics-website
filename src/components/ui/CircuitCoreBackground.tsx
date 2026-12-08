@@ -17,10 +17,17 @@ type Pt = { x: number; y: number };
 type Trace = { pts: Pt[]; cum: number[]; len: number; pad: Pt; padGlow: number; layer: 0 | 1 };
 type Packet = { t: Trace; d: number; speed: number; dir: 1 | -1; hue: 'teal' | 'indigo' };
 
-const TEAL = '77, 179, 230';
-const TEAL_HOT = '170, 225, 255';
-const INDIGO = '124, 122, 230';
-const CANVAS_BG = '5, 11, 24';
+// Palettes per theme. Light mode draws with darker inks and normal blending (additive glow vanishes on white).
+const PALETTES = {
+  dark: { teal: '77, 179, 230', hot: '170, 225, 255', indigo: '124, 122, 230', bg: '5, 11, 24', blend: 'lighter' as GlobalCompositeOperation, ink: 1 },
+  light: { teal: '15, 99, 149', hot: '15, 99, 149', indigo: '55, 54, 132', bg: '247, 249, 252', blend: 'source-over' as GlobalCompositeOperation, ink: 1.35 },
+};
+let TEAL = PALETTES.dark.teal, TEAL_HOT = PALETTES.dark.hot, INDIGO = PALETTES.dark.indigo, CANVAS_BG = PALETTES.dark.bg;
+let BLEND: GlobalCompositeOperation = 'lighter', INK = 1;
+function applyPalette() {
+  const p = document.documentElement.classList.contains('dark') ? PALETTES.dark : PALETTES.light;
+  TEAL = p.teal; TEAL_HOT = p.hot; INDIGO = p.indigo; CANVAS_BG = p.bg; BLEND = p.blend; INK = p.ink;
+}
 
 function mulberry32(seed: number) {
   return () => {
@@ -69,6 +76,7 @@ export function CircuitCoreBackground({ className = '' }: { className?: string }
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
 
     const build = () => {
+      applyPalette();
       const rect = canvas.getBoundingClientRect();
       W = Math.max(1, rect.width); H = Math.max(1, rect.height);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -145,18 +153,18 @@ export function CircuitCoreBackground({ className = '' }: { className?: string }
         o.lineCap = 'round'; o.lineJoin = 'round';
         if (layer === 1) {
           // dot grid
-          o.fillStyle = `rgba(${TEAL}, 0.07)`;
+          o.fillStyle = `rgba(${TEAL}, ${0.07 * INK})`;
           for (let x = 0; x <= W; x += G) for (let y = 0; y <= H; y += G) o.fillRect(x - 0.5, y - 0.5, 1, 1);
         }
         for (const t of traces) {
           if (t.layer !== layer) continue;
-          o.strokeStyle = layer === 0 ? `rgba(${TEAL}, 0.26)` : `rgba(${INDIGO}, 0.14)`;
+          o.strokeStyle = layer === 0 ? `rgba(${TEAL}, ${0.26 * INK})` : `rgba(${INDIGO}, ${0.14 * INK})`;
           o.lineWidth = layer === 0 ? 1.25 : 1;
           o.beginPath(); o.moveTo(t.pts[0].x, t.pts[0].y);
           for (const p of t.pts.slice(1)) o.lineTo(p.x, p.y);
           o.stroke();
           if (layer === 0) {
-            o.strokeStyle = `rgba(${TEAL}, 0.45)`; o.lineWidth = 1.25;
+            o.strokeStyle = `rgba(${TEAL}, ${0.45 * INK})`; o.lineWidth = 1.25;
             o.beginPath(); o.arc(t.pad.x, t.pad.y, 3, 0, Math.PI * 2); o.stroke();
           }
         }
@@ -202,7 +210,7 @@ export function CircuitCoreBackground({ className = '' }: { className?: string }
       ctx.save(); ctx.setTransform(1, 0, 0, 1, off[1].x * dpr, off[1].y * dpr); ctx.drawImage(layers[1], 0, 0); ctx.restore();
       ctx.save(); ctx.setTransform(1, 0, 0, 1, off[0].x * dpr, off[0].y * dpr); ctx.drawImage(layers[0], 0, 0); ctx.restore();
 
-      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalCompositeOperation = BLEND;
       // die pulse ring
       pulse += dt;
       if (pulse > 5) pulse = 0;
@@ -252,11 +260,13 @@ export function CircuitCoreBackground({ className = '' }: { className?: string }
         ctx.beginPath(); ctx.arc(px, py, 3, 0, Math.PI * 2); ctx.fill();
         t.padGlow -= dt * 1.1;
       }
-      // slow scan line
+      // slow scan line (dark mode only: on a light ground it reads as a grey stripe)
+      if (BLEND === 'lighter') {
       const sy = ((performance.now() / 15000) % 1) * (H + 200) - 100;
       const sg = ctx.createLinearGradient(0, sy - 80, 0, sy + 2);
       sg.addColorStop(0, `rgba(${TEAL}, 0)`); sg.addColorStop(1, `rgba(${TEAL}, 0.05)`);
       ctx.fillStyle = sg; ctx.fillRect(0, sy - 80, W, 82);
+      }
       ctx.globalCompositeOperation = 'source-over';
 
       // keep the headline area calm
@@ -280,6 +290,8 @@ export function CircuitCoreBackground({ className = '' }: { className?: string }
 
     const ro = new ResizeObserver(() => { build(); draw(0); });
     ro.observe(canvas);
+    const mo = new MutationObserver(() => { build(); draw(0); });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); });
     io.observe(canvas);
     const onVis = () => (document.hidden ? stop() : start());
@@ -291,7 +303,7 @@ export function CircuitCoreBackground({ className = '' }: { className?: string }
     if (!reduce) window.addEventListener('pointermove', onMove, { passive: true });
 
     return () => {
-      stop(); ro.disconnect(); io.disconnect();
+      stop(); ro.disconnect(); io.disconnect(); mo.disconnect();
       document.removeEventListener('visibilitychange', onVis);
       window.removeEventListener('pointermove', onMove);
     };

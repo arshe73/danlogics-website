@@ -48,7 +48,17 @@ export function Navbar() {
   }, [isMobileMenuOpen]);
 
   // Over the dark home hero the bar can be transparent; elsewhere it stays solid so white text is always readable
-  const solid = isScrolled || location.pathname !== '/';
+  // In light mode the hero is light, so the dark bar stays solid there too
+  // Watch the html class directly: the hero is light in light mode, so the bar must stay solid there
+  const [isLight, setIsLight] = useState(false);
+  useEffect(() => {
+    const read = () => setIsLight(!document.documentElement.classList.contains('dark'));
+    read();
+    const mo = new MutationObserver(read);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    return () => mo.disconnect();
+  }, []);
+  const solid = isScrolled || location.pathname !== '/' || isLight;
   const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
   const themeLabel = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
   const isCurrent = (href: string) => {
