@@ -186,7 +186,7 @@ export function CircuitCoreBackground({ className = '' }: { className?: string }
         if (!pool.length) return null;
         const t = pool[Math.floor(Math.random() * pool.length)];
         const dir: 1 | -1 = isFar ? (Math.random() < 0.5 ? 1 : -1) : Math.random() < 0.72 ? 1 : -1;
-        return { t, dir, d: dir === 1 ? 0 : t.len, speed: (isFar ? 70 : 120) + Math.random() * 160, hue: isFar ? 'indigo' : 'teal' };
+        return { t, dir, d: dir === 1 ? 0 : t.len, speed: (isFar ? 30 : 50) + Math.random() * 60, hue: isFar ? 'indigo' : 'teal' };
       };
       for (let i = 0; i < count; i++) { const p = spawn(); if (p) { p.d = Math.random() * p.t.len; packets.push(p); } }
       (packets as unknown as { spawn: typeof spawn }).spawn = spawn;
@@ -205,14 +205,14 @@ export function CircuitCoreBackground({ className = '' }: { className?: string }
       ctx.globalCompositeOperation = 'lighter';
       // die pulse ring
       pulse += dt;
-      if (pulse > 3.2) pulse = 0;
-      const k = pulse / 3.2;
+      if (pulse > 5) pulse = 0;
+      const k = pulse / 5;
       const { x, y, w, h } = chip;
       const grow = k * Math.min(W, H) * 0.22;
       ctx.strokeStyle = `rgba(${TEAL}, ${0.3 * (1 - k) * (1 - k)})`; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.roundRect(x - grow + off[0].x, y - grow * 0.55 + off[0].y, w + grow * 2, h + grow * 1.1, 10 + grow * 0.3); ctx.stroke();
       // die breathing glow
-      const breathe = 0.5 + 0.5 * Math.sin(performance.now() / 900);
+      const breathe = 0.5 + 0.5 * Math.sin(performance.now() / 1400);
       ctx.strokeStyle = `rgba(${TEAL}, ${0.1 + 0.12 * breathe})`; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.roundRect(x + off[0].x, y + off[0].y, w, h, 10); ctx.stroke();
 
@@ -250,10 +250,10 @@ export function CircuitCoreBackground({ className = '' }: { className?: string }
         ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.stroke();
         ctx.fillStyle = `rgba(${TEAL}, ${0.7 * t.padGlow})`;
         ctx.beginPath(); ctx.arc(px, py, 3, 0, Math.PI * 2); ctx.fill();
-        t.padGlow -= dt * 1.6;
+        t.padGlow -= dt * 1.1;
       }
       // slow scan line
-      const sy = ((performance.now() / 9000) % 1) * (H + 200) - 100;
+      const sy = ((performance.now() / 15000) % 1) * (H + 200) - 100;
       const sg = ctx.createLinearGradient(0, sy - 80, 0, sy + 2);
       sg.addColorStop(0, `rgba(${TEAL}, 0)`); sg.addColorStop(1, `rgba(${TEAL}, 0.05)`);
       ctx.fillStyle = sg; ctx.fillRect(0, sy - 80, W, 82);
