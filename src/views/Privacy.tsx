@@ -21,7 +21,7 @@ export default function Privacy() {
         { heading: 'Why we use it', body: <p>We use your details to reply to your enquiry, prepare a proposal or hold the session you booked (GDPR Art. 6(1)(b), steps taken at your request before a contract). We do not use them for newsletters or advertising, and we never sell them.</p> },
         { heading: 'Technical data', body: <>
           <p>Like any website, our hosting provider processes your IP address in server logs to deliver pages and keep the site secure. Our form handler also uses your IP address briefly to block spam (limiting how many messages can be sent in a short time). Legal basis: our legitimate interest in running a secure website (Art. 6(1)(f)).</p>
-          <p><strong>No tracking cookies.</strong> This site sets no cookies and runs no analytics. Your light/dark theme choice is saved only in your own browser.</p>
+          <p><strong>No tracking cookies.</strong> This site sets no cookies and runs no analytics. Your light/dark theme choice, and the fact that you closed our cookie notice, are saved only in your own browser (local storage) and never sent to us.</p>
         </> },
         { heading: 'Who else receives data', body: <ul>
           <li><strong>Hostinger</strong>: hosts this website and sends form messages to our inbox.</li>

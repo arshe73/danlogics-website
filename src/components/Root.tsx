@@ -4,6 +4,7 @@ import { Toaster } from 'react-hot-toast';
 import { MotionConfig } from 'framer-motion';
 import { PathProvider } from '@/lib/router';
 import { Experience } from '@/components/fx/Experience';
+import { CookieNotice } from '@/components/CookieNotice';
 
 /** Providers shared by every page: theme, path (for nav state), toasts, reduced motion. */
 export function Root({ pathname, children }: { pathname: string; children: React.ReactNode }) {
@@ -18,6 +19,7 @@ export function Root({ pathname, children }: { pathname: string; children: React
           />
           <Experience />
           {children}
+          <CookieNotice />
         </MotionConfig>
       </ThemeProvider>
     </PathProvider>
