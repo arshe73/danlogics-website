@@ -9,7 +9,7 @@ export default function Privacy() {
       intro="How Danlogics handles the personal data you share with us through this website, in line with the EU General Data Protection Regulation (GDPR)."
       updated="8 December 2026"
       sections={[
-        { heading: 'Who is responsible', body: <p>Danlogics, Brønshøj, Copenhagen, Denmark, is the data controller for this website. Contact us about anything in this policy at <a href="mailto:info@danlogics.com">info@danlogics.com</a> or +45 81 18 16 64.</p> },
+        { heading: 'Who is responsible', body: <p>Danlogics (CVR 41990139), Brønshøj, Copenhagen, Denmark, is the data controller for this website. Contact us about anything in this policy at <a href="mailto:info@danlogics.com">info@danlogics.com</a> or +45 81 18 16 64.</p> },
         { heading: 'What we collect', body: <>
           <p>We only collect what you choose to send us:</p>
           <ul>

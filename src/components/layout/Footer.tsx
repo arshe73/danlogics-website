@@ -117,7 +117,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 sm:mt-12 pt-6 border-t border-foreground/[0.05] flex flex-col md:flex-row justify-between items-center gap-4 text-xs sm:text-xs font-bold uppercase tracking-[0.15em] sm:tracking-[0.25em] text-foreground/60">
-          <p>© {new Date().getFullYear()} Danlogics Enterprise Systems. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Danlogics Enterprise Systems · CVR 41990139. All rights reserved.</p>
           <div className="flex gap-8 sm:gap-12">
             <a href="/legal" className="hover:text-foreground transition-colors">Legal</a>
             <a href="/privacy" className="hover:text-foreground transition-colors">Privacy</a>

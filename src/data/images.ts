@@ -4,8 +4,8 @@
  * dependency, save the files into /public/images and point these at "/images/...".
  */
 export const IMAGES = {
-  logoColor: 'https://firebasestorage.googleapis.com/v0/b/blink-451505.firebasestorage.app/o/user-uploads%2FLxnrj0vBvkakLzqj94Nz7uwpriv1%2FDanlogicsLogoColorTexttransparent__caf8dc6a.png?alt=media&token=577edad0-66d0-4317-85d4-7a0422156903',
-  logoWhite: 'https://firebasestorage.googleapis.com/v0/b/blink-451505.firebasestorage.app/o/user-uploads%2FLxnrj0vBvkakLzqj94Nz7uwpriv1%2FDanlogicsLogoWhiteTexttransparent__b1925527.png?alt=media&token=72be74d3-4052-4cb6-adf7-d4f477d76e8e',
+  logoColor: '/brand/danlogics-logo-color.webp',
+  logoWhite: '/brand/danlogics-logo-white.webp',
   heroBackground: 'https://v3b.fal.media/files/b/0a92efd3/UJeuNeuRJrTLhkQV4Dw-o_Roet0G8i.png',
   teamArshad:
     'https://firebasestorage.googleapis.com/v0/b/blink-451505.firebasestorage.app/o/user-uploads%2FLxnrj0vBvkakLzqj94Nz7uwpriv1%2FProfileImage__e0c62ef3.jpeg?alt=media&token=18ed256f-31ba-48ee-9eaf-f81b13e7f2ed',
