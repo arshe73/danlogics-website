@@ -73,6 +73,8 @@ export function CircuitCoreBackground({ className = '' }: { className?: string }
     let layers: HTMLCanvasElement[] = [];
     let raf = 0, last = 0, running = false, visible = true;
     let pulse = 0; // seconds since last die pulse
+    const bootStart = performance.now(); // power-on: the board lights up outward from the die
+    const BOOT_MS = 2200;
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
 
     const build = () => {
@@ -207,8 +209,20 @@ export function CircuitCoreBackground({ className = '' }: { className?: string }
       pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 3);
       const off = [{ x: pointer.x * 10, y: pointer.y * 8 }, { x: pointer.x * 4, y: pointer.y * 3 }];
 
-      ctx.save(); ctx.setTransform(1, 0, 0, 1, off[1].x * dpr, off[1].y * dpr); ctx.drawImage(layers[1], 0, 0); ctx.restore();
-      ctx.save(); ctx.setTransform(1, 0, 0, 1, off[0].x * dpr, off[0].y * dpr); ctx.drawImage(layers[0], 0, 0); ctx.restore();
+      const boot = reduce ? 1 : Math.min(1, (performance.now() - bootStart) / BOOT_MS);
+      const eb = 1 - Math.pow(1 - boot, 3);
+      const bcx = chip.x + chip.w / 2, bcy = chip.y + chip.h / 2;
+      const reach = eb * Math.hypot(Math.max(bcx, W - bcx), Math.max(bcy, H - bcy)) * 1.05;
+
+      ctx.save(); ctx.globalAlpha = Math.min(1, boot * 1.4); ctx.setTransform(1, 0, 0, 1, off[1].x * dpr, off[1].y * dpr); ctx.drawImage(layers[1], 0, 0); ctx.restore();
+      ctx.save();
+      if (boot < 1) { ctx.beginPath(); ctx.arc(bcx + off[0].x, bcy + off[0].y, Math.max(1, reach), 0, Math.PI * 2); ctx.clip(); }
+      ctx.setTransform(1, 0, 0, 1, off[0].x * dpr, off[0].y * dpr); ctx.drawImage(layers[0], 0, 0); ctx.restore();
+      if (boot < 1) {
+        // the power-on wavefront
+        ctx.strokeStyle = `rgba(${TEAL}, ${0.35 * (1 - boot)})`; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(bcx + off[0].x, bcy + off[0].y, Math.max(1, reach), 0, Math.PI * 2); ctx.stroke();
+      }
 
       ctx.globalCompositeOperation = BLEND;
       // die pulse ring
@@ -226,7 +240,7 @@ export function CircuitCoreBackground({ className = '' }: { className?: string }
 
       // packets with trails
       const spawn = (packets as unknown as { spawn: () => Packet | null }).spawn;
-      for (let i = 0; i < packets.length; i++) {
+      for (let i = 0; i < packets.length && boot > 0.55; i++) {
         const p = packets[i];
         p.d += p.speed * dt * p.dir;
         const o = p.t.layer === 0 ? off[0] : off[1];

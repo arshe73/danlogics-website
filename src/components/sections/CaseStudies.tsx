@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from '@/lib/router';
 import useEmblaCarousel from 'embla-carousel-react';
@@ -52,7 +52,7 @@ const caseStudies = [
   },
 ];
 
-export function CaseStudies() {
+function CaseStudiesCarousel() {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: false,
     align: 'start',
@@ -87,7 +87,6 @@ export function CaseStudies() {
 
   return (
     <section
-      id="work"
       className="py-10 sm:py-16 md:py-24 bg-background overflow-hidden relative transition-colors duration-500"
     >
       <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
@@ -161,7 +160,7 @@ export function CaseStudies() {
                 <div className="group glass-premium rounded-xl sm:rounded-2xl overflow-hidden flex flex-col h-full hover:scale-[1.02] transition-all duration-500">
 
                   {/* Image */}
-                  <div className="relative aspect-[16/10] overflow-hidden shrink-0">
+                  <div className="relative aspect-[16/10] overflow-hidden shrink-0 duotone">
                     <img
                       loading="lazy"
                       src={study.image}
@@ -264,7 +263,104 @@ export function CaseStudies() {
       </div>
 
       {/* Background glow */}
-      <div className="absolute top-1/2 left-0 w-96 h-96 bg-primary/5 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute top-1/2 left-0 w-96 h-96 bg-data/5 rounded-full blur-[150px] pointer-events-none" />
     </section>
+  );
+}
+
+/**
+ * Desktop: the section pins and the case studies slide sideways as you scroll down,
+ * so each project gets the full stage. Result first (proof before promise).
+ */
+function CaseStudiesPinned() {
+  const ref = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [distance, setDistance] = useState(0);
+  const [height, setHeight] = useState<number | undefined>(undefined);
+
+  useEffect(() => {
+    const measure = () => {
+      const track = trackRef.current;
+      if (!track) return;
+      const d = Math.max(0, track.scrollWidth - window.innerWidth + 96);
+      setDistance(d);
+      setHeight(d + window.innerHeight);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, []);
+
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
+  const x = useTransform(smooth, [0, 1], [0, -distance]);
+  const bar = useTransform(smooth, [0, 1], ['0%', '100%']);
+  const [active, setActive] = useState(0);
+  useEffect(() => smooth.on('change', (v) => setActive(Math.min(caseStudies.length - 1, Math.round(v * (caseStudies.length - 1))))), [smooth]);
+
+  return (
+    <section ref={ref} aria-labelledby="work-heading" className="relative bg-background" style={{ height }}>
+      <div className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden pt-24">
+        <div className="container mx-auto px-6 max-w-7xl flex items-end justify-between mb-10">
+          <div>
+            <div className="flex items-center gap-2 text-link mb-4">
+              <div className="w-12 h-[1px] bg-primary" />
+              <span className="text-xs font-bold uppercase tracking-[0.3em]">Our Track Record</span>
+            </div>
+            <h2 id="work-heading" className="text-5xl font-black tracking-tighter text-foreground uppercase">Case Studies</h2>
+            <p className="mt-3 text-lg text-muted-foreground">Transforming systems with measurable impact.</p>
+          </div>
+          <div className="text-right">
+            <p className="font-mono text-sm text-muted-foreground tabular-nums" aria-hidden="true">
+              <span className="text-foreground text-2xl font-bold">{String(active + 1).padStart(2, '0')}</span> / {String(caseStudies.length).padStart(2, '0')}
+            </p>
+            <div className="mt-3 w-48 h-px bg-border overflow-hidden" aria-hidden="true">
+              <motion.div className="h-full bg-data" style={{ width: bar }} />
+            </div>
+          </div>
+        </div>
+
+        <motion.div ref={trackRef} style={{ x }} className="flex gap-8 pl-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] pr-24 will-change-transform">
+          {caseStudies.map((study, i) => (
+            <article key={study.title} className="group glass-premium shrink-0 w-[min(560px,42vw)] rounded-3xl overflow-hidden flex flex-col">
+              <div className="relative h-56 overflow-hidden duotone">
+                <img src={study.image} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-100" />
+                <span className="absolute top-5 left-5 z-[2] font-mono text-xs text-white/90 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+              </div>
+              <div className="p-8 flex flex-col flex-1">
+                <span className="text-data font-bold tracking-[0.2em] uppercase text-xs mb-3">{study.category}</span>
+                <h3 className="text-foreground text-2xl font-bold leading-tight mb-5">{study.title}</h3>
+                <div className="rounded-2xl border border-proof-fill/30 bg-proof-fill/[0.06] p-5 mb-6">
+                  <p className="text-proof font-bold text-xs uppercase tracking-widest mb-2 flex items-center gap-2">
+                    <span aria-hidden="true" className="w-2 h-2 rounded-full bg-proof-fill" /> Impact result
+                  </p>
+                  <p className="text-foreground text-lg font-bold leading-snug">{study.result}</p>
+                </div>
+                <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3"><span className="font-bold text-foreground">Challenge: </span>{study.challenge}</p>
+                <Link to={study.href} className="mt-auto pt-6 inline-flex items-center gap-2 text-link text-xs font-bold uppercase tracking-widest group-hover:gap-4 transition-all" aria-label={`View case study: ${study.title}`}>
+                  View case study <ArrowUpRight aria-hidden="true" className="w-4 h-4" />
+                </Link>
+              </div>
+            </article>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+export function CaseStudies() {
+  const reduce = useReducedMotion();
+  return (
+    <div id="work">
+      {!reduce && (
+        <div className="hidden lg:block">
+          <CaseStudiesPinned />
+        </div>
+      )}
+      <div className={reduce ? '' : 'lg:hidden'}>
+        <CaseStudiesCarousel />
+      </div>
+    </div>
   );
 }

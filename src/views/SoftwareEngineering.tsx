@@ -63,7 +63,7 @@ const portfolio = [
 
 export default function SoftwareEngineeringPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden noise-bg">
+    <div className="min-h-screen bg-background text-foreground overflow-x-clip noise-bg">
       <Navbar />
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
 
@@ -74,11 +74,11 @@ export default function SoftwareEngineeringPage() {
             loading="lazy"
             src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=1600"
             alt="Software Engineering"
-            className="w-full h-full object-cover opacity-10"
+            className="w-full h-full object-cover grayscale opacity-[0.14]"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/90 to-background" />
         </div>
-        <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[180px] pointer-events-none" />
+        <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-data/10 rounded-full blur-[180px] pointer-events-none" />
 
         <div className="container mx-auto px-6 max-w-6xl relative z-10">
           <motion.div
@@ -161,7 +161,7 @@ export default function SoftwareEngineeringPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="glass-premium p-8 rounded-2xl group hover:border-primary/20 border border-transparent transition-all"
+                className="glass-premium p-8 rounded-2xl group hover:border-data/30 border border-transparent transition-all"
               >
                 <div className="w-14 h-14 rounded-xl bg-data-soft flex items-center justify-center text-data mb-6 group-hover:border-data/40 transition-all">
                   <service.icon className="w-7 h-7" />
@@ -188,7 +188,7 @@ export default function SoftwareEngineeringPage() {
             {technologies.map((tech) => (
               <span
                 key={tech}
-                className="px-5 py-3 rounded-full glass-premium text-sm font-bold text-foreground/70 hover:text-link hover:border-primary/20 border border-foreground/5 transition-colors"
+                className="px-5 py-3 rounded-full glass-premium text-sm font-bold text-foreground/70 hover:text-link hover:border-data/30 border border-foreground/5 transition-colors"
               >
                 {tech}
               </span>
@@ -221,7 +221,7 @@ export default function SoftwareEngineeringPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="glass-premium p-8 rounded-2xl border border-foreground/5 hover:border-primary/20 transition-all group"
+                className="glass-premium p-8 rounded-2xl border border-foreground/5 hover:border-data/30 transition-all group"
               >
                 <h3 className="text-2xl font-bold text-foreground mb-4 group-hover:text-link transition-colors">{project.title}</h3>
                 <p className="text-foreground/60 leading-relaxed">{project.description}</p>
@@ -247,7 +247,9 @@ export default function SoftwareEngineeringPage() {
             How We Work
           </h2>
 
-          <div className="grid md:grid-cols-5 gap-4">
+          <div className="relative grid md:grid-cols-5 gap-4 md:pt-10">
+            <div aria-hidden="true" className="hidden md:block absolute top-0 left-[10%] right-[10%] h-px bg-border" />
+            <motion.div aria-hidden="true" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true, margin: '-20% 0px' }} transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }} className="hidden md:block absolute top-0 left-[10%] right-[10%] h-px bg-data origin-left" />
             {[
               { step: '01', title: 'Discovery', desc: 'Requirements analysis & technical planning' },
               { step: '02', title: 'Design', desc: 'Architecture & UX/UI design' },
@@ -261,8 +263,9 @@ export default function SoftwareEngineeringPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="text-center p-6"
+                className="relative text-center p-6"
               >
+                <span aria-hidden="true" className="hidden md:block absolute -top-[14px] left-1/2 -translate-x-1/2 w-[9px] h-[9px] rounded-full bg-background border-2 border-data" />
                 <div className="text-5xl font-black text-data tabular-nums mb-4">{phase.step}</div>
                 <h3 className="text-lg font-bold text-foreground mb-2">{phase.title}</h3>
                 <p className="text-foreground/60 text-sm">{phase.desc}</p>
@@ -279,9 +282,9 @@ export default function SoftwareEngineeringPage() {
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="glass-premium p-12 md:p-16 rounded-3xl border border-primary/10 text-center relative overflow-hidden"
+            className="glass-premium p-12 md:p-16 rounded-3xl border border-data/15 text-center relative overflow-hidden"
           >
-            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-data/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
             <div className="relative z-10">
               <h2 className="text-3xl md:text-5xl font-black text-foreground mb-6 uppercase tracking-tight">
                 Start a Software Project

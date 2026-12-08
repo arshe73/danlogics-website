@@ -10,7 +10,6 @@ const navItems = [
   { name: 'capabilities', href: '/#capabilities' },
   { name: 'case studies', href: '/#work' },
   { name: 'our team', href: '/#who-we-are' },
-  { name: 'insights', href: '/#blog' },
 ];
 
 export function Navbar() {
@@ -135,6 +134,7 @@ export function Navbar() {
               )}
               <Link
                 to="/initialize"
+                data-magnetic
                 className="px-4 xl:px-7 py-3 bg-primary text-white text-xs font-bold tracking-[0.15em] xl:tracking-[0.3em] uppercase rounded-lg transition-all hover:scale-105 active:scale-95 shadow-[0_0_30px_hsla(220,100%,60%,0.3)] flex items-center gap-2 group whitespace-nowrap"
               >
                 Let's Build Something

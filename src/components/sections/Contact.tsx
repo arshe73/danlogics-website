@@ -119,7 +119,7 @@ export function Contact() {
               >
                 Schedule Session
               </Link>
-              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -translate-y-16 translate-x-16 group-hover:bg-primary/20 transition-colors" />
+              <div className="absolute top-0 right-0 w-32 h-32 bg-data/10 rounded-full blur-3xl -translate-y-16 translate-x-16 group-hover:bg-primary/20 transition-colors" />
             </div>
           </motion.div>
 

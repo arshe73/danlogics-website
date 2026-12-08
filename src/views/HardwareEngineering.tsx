@@ -67,7 +67,7 @@ const projects = [
 
 export default function HardwareEngineeringPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden noise-bg">
+    <div className="min-h-screen bg-background text-foreground overflow-x-clip noise-bg">
       <Navbar />
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
 
@@ -78,11 +78,11 @@ export default function HardwareEngineeringPage() {
             loading="lazy"
             src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=1600"
             alt="Hardware Engineering"
-            className="w-full h-full object-cover opacity-10"
+            className="w-full h-full object-cover grayscale opacity-[0.14]"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/90 to-background" />
         </div>
-        <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[180px] pointer-events-none" />
+        <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-data/10 rounded-full blur-[180px] pointer-events-none" />
 
         <div className="container mx-auto px-6 max-w-6xl relative z-10">
           <motion.div
@@ -132,7 +132,7 @@ export default function HardwareEngineeringPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="glass-premium p-8 rounded-2xl group hover:border-primary/20 border border-transparent transition-all"
+                className="glass-premium p-8 rounded-2xl group hover:border-data/30 border border-transparent transition-all"
               >
                 <div className="w-14 h-14 rounded-xl bg-data-soft flex items-center justify-center text-data mb-6 group-hover:border-data/40 transition-all">
                   <service.icon className="w-7 h-7" />
@@ -171,7 +171,7 @@ export default function HardwareEngineeringPage() {
                     ))}
                   </div>
                 </div>
-                <div className="absolute -bottom-12 -right-12 w-32 h-32 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-all duration-700" />
+                <div className="absolute -bottom-12 -right-12 w-32 h-32 bg-data/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-all duration-700" />
               </motion.div>
             ))}
           </div>
@@ -188,7 +188,9 @@ export default function HardwareEngineeringPage() {
           </div>
           <h2 className="text-3xl md:text-5xl font-black text-foreground mb-16 uppercase tracking-tight">Engineering Lifecycle</h2>
           
-          <div className="grid md:grid-cols-5 gap-4">
+          <div className="relative grid md:grid-cols-5 gap-4 md:pt-10">
+            <div aria-hidden="true" className="hidden md:block absolute top-0 left-[10%] right-[10%] h-px bg-border" />
+            <motion.div aria-hidden="true" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true, margin: '-20% 0px' }} transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }} className="hidden md:block absolute top-0 left-[10%] right-[10%] h-px bg-data origin-left" />
             {[
               { id: '01', title: 'Analysis', desc: 'Requirement analysis' },
               { id: '02', title: 'Arch', desc: 'Architecture design' },
@@ -214,9 +216,9 @@ export default function HardwareEngineeringPage() {
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="glass-premium p-12 md:p-16 rounded-3xl border border-primary/10 text-center relative overflow-hidden"
+            className="glass-premium p-12 md:p-16 rounded-3xl border border-data/15 text-center relative overflow-hidden"
           >
-            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-data/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
             <div className="relative z-10">
               <h2 className="text-3xl md:text-5xl font-black text-foreground mb-6 uppercase tracking-tight">
                 Discuss Your Hardware Project

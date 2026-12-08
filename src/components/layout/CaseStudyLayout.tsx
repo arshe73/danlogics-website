@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { ScrollLine, TimelineDot } from '@/components/fx/ScrollLine';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Link } from '@/lib/router';
 import { Navbar } from './Navbar';
@@ -44,7 +45,7 @@ interface Props {
 
 export function CaseStudyLayout({ data }: Props) {
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden noise-bg w-full relative">
+    <div className="min-h-screen bg-background text-foreground overflow-x-clip noise-bg w-full relative">
       <Navbar />
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
 
@@ -55,11 +56,11 @@ export function CaseStudyLayout({ data }: Props) {
             loading="lazy"
             src={data.heroImage}
             alt={data.title}
-            className="w-full h-full object-cover opacity-10 dark:opacity-[0.07]"
+            className="w-full h-full object-cover grayscale opacity-[0.14] dark:opacity-[0.07]"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background" />
         </div>
-        <div className="absolute top-1/2 left-1/4 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[180px] pointer-events-none" />
+        <div className="absolute top-1/2 left-1/4 w-[600px] h-[600px] bg-data/10 rounded-full blur-[180px] pointer-events-none" />
 
         <div className="container mx-auto px-6 max-w-6xl relative z-10">
           <motion.div
@@ -200,7 +201,7 @@ export function CaseStudyLayout({ data }: Props) {
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="glass-premium rounded-3xl p-10 border border-primary/10"
+              className="glass-premium rounded-3xl p-10 border border-data/15"
             >
               <div className="flex items-center gap-2 text-link mb-6">
                 <div className="w-6 h-[1px] bg-primary" />
@@ -231,7 +232,7 @@ export function CaseStudyLayout({ data }: Props) {
             How We Delivered It
           </h2>
 
-          <div className="space-y-0">
+          <ScrollLine>
             {data.phases.map((phase, i) => (
               <motion.div
                 key={phase.number}
@@ -239,8 +240,9 @@ export function CaseStudyLayout({ data }: Props) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="grid lg:grid-cols-[120px_1fr] gap-8 py-10 border-t border-foreground/5 group hover:border-primary/20 transition-colors"
+                className="relative grid lg:grid-cols-[120px_1fr] gap-8 py-10 border-t border-foreground/5 group hover:border-data/30 transition-colors"
               >
+                <TimelineDot />
                 <div>
                   <span className="text-5xl font-black text-data tabular-nums transition-colors leading-none">
                     {phase.number}
@@ -254,7 +256,7 @@ export function CaseStudyLayout({ data }: Props) {
                 </div>
               </motion.div>
             ))}
-          </div>
+          </ScrollLine>
         </div>
       </section>
 
@@ -268,7 +270,7 @@ export function CaseStudyLayout({ data }: Props) {
             {data.technologies.map((tech) => (
               <span
                 key={tech}
-                className="px-4 py-2 rounded-full glass-premium text-xs font-bold text-foreground/60 hover:text-link hover:border-primary/20 border border-foreground/5 transition-colors"
+                className="px-4 py-2 rounded-full glass-premium text-xs font-bold text-foreground/60 hover:text-link hover:border-data/30 border border-foreground/5 transition-colors"
               >
                 {tech}
               </span>
@@ -310,7 +312,7 @@ export function CaseStudyLayout({ data }: Props) {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="glass-premium rounded-3xl p-12 md:p-16 border border-primary/10"
+              className="glass-premium rounded-3xl p-12 md:p-16 border border-data/15"
             >
               <div className="text-identity-text text-5xl font-black mb-8 leading-none">"</div>
               <p className="text-foreground text-xl md:text-2xl font-light leading-relaxed mb-10 italic">

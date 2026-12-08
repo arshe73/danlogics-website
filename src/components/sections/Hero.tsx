@@ -59,14 +59,18 @@ export function Hero() {
           {/* Screen readers get one stable heading; the rotating word is visual only */}
           <motion.h1
             id="hero-heading"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.2, ease }}
             className="text-[clamp(2.6rem,10vw,7rem)] font-black tracking-tight leading-[1.05] mb-5 sm:mb-6 uppercase flex flex-col items-center gap-0"
           >
             <span className="sr-only">Engineering scalable, intelligent, enterprise-grade, automated systems</span>
-            <span aria-hidden="true" className="text-foreground dark:[text-shadow:0_2px_32px_rgba(0,0,0,0.6)]">
-              Engineering
+            <span aria-hidden="true" className="block overflow-hidden pb-[0.04em]">
+              <motion.span
+                className="block text-foreground dark:[text-shadow:0_2px_32px_rgba(0,0,0,0.6)]"
+                initial={{ y: '105%' }}
+                animate={{ y: '0%' }}
+                transition={{ duration: 1.1, delay: 0.45, ease }}
+              >
+                Engineering
+              </motion.span>
             </span>
             <span aria-hidden="true" className="relative overflow-hidden block" style={{ height: '1.1em', minWidth: '6ch' }}>
               <AnimatePresence mode="wait">
@@ -87,7 +91,7 @@ export function Hero() {
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.45, ease }}
+            transition={{ duration: 0.9, delay: 0.95, ease }}
             className="text-xs sm:text-sm md:text-base font-bold tracking-[0.18em] sm:tracking-[0.28em] uppercase mb-8 sm:mb-10 md:mb-12 max-w-[90%] sm:max-w-none mx-auto leading-relaxed"
             style={{ color: 'hsl(var(--muted-foreground))' }}
           >
@@ -97,11 +101,12 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.6, ease }}
+            transition={{ duration: 0.9, delay: 1.1, ease }}
             className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-xs mx-auto sm:max-w-none"
           >
             <Link
               to="/initialize"
+              data-magnetic
               className="group relative w-full sm:w-auto px-7 py-3.5 bg-primary text-primary-foreground font-bold rounded-xl transition-all duration-300 hover:shadow-[0_0_28px_rgba(37,99,255,0.55)] hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
             >
               <span className="text-xs uppercase tracking-widest">Let's Build Something</span>

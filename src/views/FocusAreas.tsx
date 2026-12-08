@@ -70,7 +70,7 @@ const focusAreas = [
 
 export default function FocusAreas() {
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden noise-bg w-full relative">
+    <div className="min-h-screen bg-background text-foreground overflow-x-clip noise-bg w-full relative">
       <Navbar />
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
 
@@ -111,7 +111,7 @@ export default function FocusAreas() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.08, duration: 0.6 }}
-                className={`relative overflow-hidden rounded-2xl sm:rounded-[2.5rem] border border-foreground/5 bg-gradient-to-br ${area.color} p-6 sm:p-10 lg:p-16 group hover:border-primary/20 transition-all duration-500`}
+                className={`relative overflow-hidden rounded-2xl sm:rounded-[2.5rem] border border-foreground/5 bg-gradient-to-br ${area.color} p-6 sm:p-10 lg:p-16 group hover:border-data/30 transition-all duration-500`}
               >
                 <div className="grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-16 items-start">
                   <div>
@@ -138,7 +138,7 @@ export default function FocusAreas() {
                       {area.capabilities.map((cap) => (
                         <span
                           key={cap}
-                          className="px-3 py-1.5 rounded-full bg-foreground/5 border border-foreground/8 text-xs sm:text-xs font-bold uppercase tracking-wider text-foreground/60 group-hover:border-primary/20 transition-colors"
+                          className="px-3 py-1.5 rounded-full bg-foreground/5 border border-foreground/8 text-xs sm:text-xs font-bold uppercase tracking-wider text-foreground/60 group-hover:border-data/30 transition-colors"
                         >
                           {cap}
                         </span>

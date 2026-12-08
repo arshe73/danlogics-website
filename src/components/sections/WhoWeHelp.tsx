@@ -67,7 +67,7 @@ export function WhoWeHelp() {
 
         <div className="grid gap-4 sm:gap-6 md:gap-8 relative">
           {/* Background Glow */}
-          <div className="absolute -inset-10 bg-primary/5 rounded-full blur-[100px] -z-10" />
+          <div className="absolute -inset-10 bg-data/5 rounded-full blur-[100px] -z-10" />
           
           {focusAreas.map((area, index) => (
             <motion.div

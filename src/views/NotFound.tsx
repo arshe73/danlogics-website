@@ -4,7 +4,7 @@ import { Footer } from '@/components/layout/Footer';
 
 export default function NotFoundPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden noise-bg">
+    <div className="min-h-screen bg-background text-foreground overflow-x-clip noise-bg">
       <Navbar />
       <main id="main-content" tabIndex={-1} className="focus:outline-none container mx-auto max-w-3xl px-6 pt-40 pb-24 text-center">
         <p className="text-xs font-bold uppercase tracking-[0.3em] text-link mb-4">Error 404</p>

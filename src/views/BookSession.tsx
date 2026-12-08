@@ -65,7 +65,7 @@ export default function BookSession() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden noise-bg w-full relative">
+    <div className="min-h-screen bg-background text-foreground overflow-x-clip noise-bg w-full relative">
       <Navbar />
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
 

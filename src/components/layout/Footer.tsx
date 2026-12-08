@@ -94,7 +94,7 @@ export function Footer() {
                 info@danlogics.com
                 <ArrowRight className="w-3 h-3 group-hover/link:translate-x-1 transition-transform" />
               </a>
-              <div className="absolute -top-10 -right-10 w-24 h-24 bg-primary/8 rounded-full blur-2xl group-hover:bg-primary/15 transition-colors duration-700" />
+              <div className="absolute -top-10 -right-10 w-24 h-24 bg-data/10 rounded-full blur-2xl group-hover:bg-data/20 transition-colors duration-700" />
             </div>
 
             {/* Development Centre — Pakistan */}
@@ -111,7 +111,7 @@ export function Footer() {
                 info@danlogics.com
                 <ArrowRight className="w-3 h-3 group-hover/link:translate-x-1 transition-transform" />
               </a>
-              <div className="absolute -top-10 -right-10 w-24 h-24 bg-primary/8 rounded-full blur-2xl group-hover:bg-primary/15 transition-colors duration-700" />
+              <div className="absolute -top-10 -right-10 w-24 h-24 bg-data/10 rounded-full blur-2xl group-hover:bg-data/20 transition-colors duration-700" />
             </div>
           </div>
         </div>
@@ -119,9 +119,9 @@ export function Footer() {
         <div className="mt-10 sm:mt-12 pt-6 border-t border-foreground/[0.05] flex flex-col md:flex-row justify-between items-center gap-4 text-xs sm:text-xs font-bold uppercase tracking-[0.15em] sm:tracking-[0.25em] text-foreground/60">
           <p>© {new Date().getFullYear()} Danlogics Enterprise Systems. All rights reserved.</p>
           <div className="flex gap-8 sm:gap-12">
-            <a href="#" className="hover:text-foreground transition-colors">Legal</a>
-            <a href="#" className="hover:text-foreground transition-colors">Privacy</a>
-            <a href="#" className="hover:text-foreground transition-colors">Security</a>
+            <a href="/legal" className="hover:text-foreground transition-colors">Legal</a>
+            <a href="/privacy" className="hover:text-foreground transition-colors">Privacy</a>
+            <a href="/security" className="hover:text-foreground transition-colors">Security</a>
           </div>
         </div>
       </div>

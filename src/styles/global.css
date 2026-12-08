@@ -51,8 +51,8 @@
     --radius: 1rem;
     --glass-bg: 0 0% 100% / 0.7;
     --glass-border: 215 25% 20% / 0.1;
-    --font-sans: 'Geist', system-ui, -apple-system, sans-serif;
-    --font-mono: 'Geist Mono', 'IBM Plex Mono', monospace;
+    --font-sans: 'Geist Variable', 'Geist', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Geist Mono Variable', 'Geist Mono', 'IBM Plex Mono', monospace;
   }
 
   /* Dark theme (default) */
@@ -100,11 +100,11 @@
     @apply border-border selection:bg-primary/30 selection:text-white;
   }
   html {
-    @apply overflow-x-hidden;
+    @apply overflow-x-clip;
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-background text-foreground antialiased overflow-x-hidden w-full;
+    @apply bg-background text-foreground antialiased overflow-x-clip w-full;
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
   }
@@ -210,3 +210,35 @@
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
+
+/* ---------- Premium interaction layer ---------- */
+/* Smooth scroll (Lenis) */
+html.lenis-on, html.lenis-on body { height: auto; }
+.lenis-on.lenis-smooth { scroll-behavior: auto !important; }
+.lenis-on.lenis-stopped { overflow: hidden; }
+
+/* Cursor spotlight on cards: a soft teal light where the pointer is */
+.glass-premium:not(.absolute):not(.fixed), .glass-morphism:not(.absolute):not(.fixed), .spotlight { position: relative; isolation: isolate; }
+.glass-premium:not(.absolute):not(.fixed)::after, .glass-morphism:not(.absolute):not(.fixed)::after, .spotlight::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), hsl(var(--data) / 0.10), transparent 60%);
+  opacity: 0; transition: opacity 0.4s ease;
+}
+.glass-premium:not(.absolute):not(.fixed):hover::after, .glass-morphism:not(.absolute):not(.fixed):hover::after, .spotlight:hover::after { opacity: 1; }
+@media (pointer: coarse) { .glass-premium::after, .glass-morphism::after, .spotlight::after { display: none; } }
+
+/* Cross-page transitions (browsers that support cross-document view transitions) */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out 0.28s cubic-bezier(0.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* Art direction: one consistent duotone treatment for photography (navy shadows, teal light) */
+.duotone { background: hsl(var(--background)); isolation: isolate; }
+.duotone img { filter: grayscale(1) contrast(1.08) brightness(0.9); }
+.duotone::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, hsl(var(--data) / 0.55), hsl(var(--identity) / 0.45)); mix-blend-mode: color; pointer-events: none; }
+.duotone::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, hsl(var(--background) / 0.55), transparent 55%); z-index: 1; pointer-events: none; }
+.group:hover .duotone img, .duotone:hover img { filter: grayscale(0.6) contrast(1.05) brightness(0.95); transition: filter 0.6s ease; }
+.duotone img { transition: filter 0.6s ease, transform 1s ease; }

@@ -1,4 +1,6 @@
 ---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
 import '@/styles/global.css';
 
 interface Props {
@@ -54,12 +56,7 @@ const ogImage = 'https://cdn.blink.new/screenshots/danlogics-website-23qhwmwi.si
       } catch (e) {}
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Fonts are self-hosted (no requests to Google) -->
     <slot name="head" />
   </head>
   <body>
