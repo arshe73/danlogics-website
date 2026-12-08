@@ -69,7 +69,7 @@ export default function AISolutionsPage() {
           >
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-foreground/60 hover:text-primary transition-colors text-xs font-bold uppercase tracking-[0.25em] mb-12 group"
+              className="inline-flex items-center gap-2 text-foreground/60 hover:text-link transition-colors text-xs font-bold uppercase tracking-[0.25em] mb-12 group"
             >
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
               Back to Home
@@ -83,7 +83,7 @@ export default function AISolutionsPage() {
           >
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-[1px] bg-primary" />
-              <span className="text-primary text-xs font-bold uppercase tracking-[0.35em]">
+              <span className="text-link text-xs font-bold uppercase tracking-[0.35em]">
                 Machine Intelligence
               </span>
             </div>
@@ -111,7 +111,7 @@ export default function AISolutionsPage() {
                 transition={{ delay: i * 0.1 }}
                 className="glass-premium p-8 rounded-2xl group hover:border-primary/20 border border-transparent transition-all"
               >
-                <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-all">
+                <div className="w-14 h-14 rounded-xl bg-data-soft flex items-center justify-center text-data mb-6 group-hover:border-data/40 transition-all">
                   <service.icon className="w-7 h-7" />
                 </div>
                 <h3 className="text-xl font-bold text-foreground mb-3 uppercase tracking-tight">{service.title}</h3>

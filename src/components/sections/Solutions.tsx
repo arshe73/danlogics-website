@@ -11,7 +11,7 @@ const capabilities = [
     size: 'lg',
     href: '/solutions/software-engineering',
     image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800',
-    color: 'from-blue-500/20 to-indigo-500/20'
+    color: 'from-data/15 to-transparent'
   },
   {
     title: 'Hardware Engineering',
@@ -20,7 +20,7 @@ const capabilities = [
     size: 'sm',
     href: '/solutions/hardware-engineering',
     image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800',
-    color: 'from-orange-500/20 to-red-500/20'
+    color: 'from-data/15 to-transparent'
   },
   {
     title: 'Product Design',
@@ -29,7 +29,7 @@ const capabilities = [
     size: 'sm',
     href: '/solutions/product-design',
     image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=80&w=800',
-    color: 'from-emerald-500/20 to-teal-500/20'
+    color: 'from-data/15 to-transparent'
   },
   {
     title: 'AI & Automation',
@@ -38,7 +38,7 @@ const capabilities = [
     size: 'sm',
     href: '/solutions/ai-solutions',
     image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800',
-    color: 'from-purple-500/20 to-blue-500/20'
+    color: 'from-data/15 to-transparent'
   }
 ];
 
@@ -96,14 +96,14 @@ export function Solutions() {
                 </div>
               )}
               <div className="relative z-10">
-                <div className="w-12 h-12 rounded-xl bg-foreground/[0.05] border border-foreground/10 flex items-center justify-center text-primary mb-4 shadow-lg">
+                <div className="w-12 h-12 rounded-xl bg-foreground/[0.05] border border-foreground/10 flex items-center justify-center text-data mb-4 shadow-lg">
                   <item.icon className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-black mb-3 text-foreground tracking-tighter uppercase">{item.title}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed font-medium">{item.description}</p>
               </div>
               <div className="relative z-10 mt-5 pt-5 border-t border-foreground/[0.05]">
-                <Link to={item.href} className="text-xs font-bold uppercase tracking-[0.4em] text-primary flex items-center gap-3">
+                <Link to={item.href} className="text-xs font-bold uppercase tracking-[0.4em] text-link flex items-center gap-3">
                   Explore <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -131,14 +131,14 @@ export function Solutions() {
                 </div>
               )}
               <div className="relative z-10">
-                <div className="w-16 h-16 rounded-2xl bg-foreground/[0.05] border border-foreground/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-700 shadow-xl">
+                <div className="w-16 h-16 rounded-2xl bg-foreground/[0.05] border border-foreground/10 flex items-center justify-center text-data mb-6 group-hover:scale-110 group-hover:border-data/40 transition-all duration-700 shadow-xl">
                   <item.icon className="w-7 h-7" />
                 </div>
-                <h3 className="text-2xl font-black mb-4 text-foreground tracking-tighter uppercase group-hover:text-primary-glow transition-colors">{item.title}</h3>
+                <h3 className="text-2xl font-black mb-4 text-foreground tracking-tighter uppercase group-hover:text-link transition-colors">{item.title}</h3>
                 <p className="text-muted-foreground text-base leading-relaxed font-medium group-hover:text-foreground transition-colors duration-500">{item.description}</p>
               </div>
               <div className="relative z-10 mt-6 pt-6 border-t border-foreground/[0.05]">
-                <Link to={item.href} className="text-xs font-bold uppercase tracking-[0.4em] text-primary flex items-center gap-3 group-hover:gap-5 transition-all duration-500">
+                <Link to={item.href} className="text-xs font-bold uppercase tracking-[0.4em] text-link flex items-center gap-3 group-hover:gap-5 transition-all duration-500">
                   Explore <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>

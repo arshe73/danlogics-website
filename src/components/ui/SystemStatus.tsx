@@ -31,20 +31,20 @@ export function SystemStatus() {
 
   return (
     <div className="hidden md:flex items-center gap-12 px-12 py-6 rounded-[2rem] glass-morphism border border-foreground/5 relative overflow-hidden group">
-      <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+      <div className="absolute inset-0 bg-gradient-to-r from-data/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
       
       {items.map((item, i) => (
         <React.Fragment key={item.label}>
           <div className="flex items-center gap-4 relative z-10">
-            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+            <div className="w-10 h-10 rounded-xl bg-data-soft flex items-center justify-center text-data">
               <item.icon className="w-5 h-5" />
             </div>
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-foreground/60 mb-0.5">{item.label}</p>
               <div className="flex items-center gap-2">
                 <span className="text-sm font-bold text-foreground tabular-nums">{item.value}</span>
-                <span className="w-1 h-1 rounded-full bg-green-500 animate-pulse" />
-                <span className="text-xs font-bold uppercase tracking-widest text-green-500/60">{item.sub}</span>
+                <span className="w-1 h-1 rounded-full bg-proof-fill animate-pulse" />
+                <span className="text-xs font-bold uppercase tracking-widest text-proof">{item.sub}</span>
               </div>
             </div>
           </div>

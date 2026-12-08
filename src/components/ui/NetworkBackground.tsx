@@ -87,8 +87,8 @@ export function NetworkBackground() {
 
         // Particle glow
         const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 4);
-        gradient.addColorStop(0, 'rgba(34, 100, 255, 0.3)');
-        gradient.addColorStop(1, 'rgba(34, 100, 255, 0)');
+        gradient.addColorStop(0, 'rgba(77, 179, 230, 0.3)');
+        gradient.addColorStop(1, 'rgba(77, 179, 230, 0)');
         ctx.fillStyle = gradient;
         ctx.fill();
 
@@ -104,7 +104,7 @@ export function NetworkBackground() {
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
             const alpha = (1 - dist / connectionDistance) ** 2;
-            ctx.strokeStyle = `rgba(34, 100, 255, ${alpha * 0.4})`;
+            ctx.strokeStyle = `rgba(77, 179, 230, ${alpha * 0.4})`;
             ctx.lineWidth = alpha * 1.5;
             ctx.stroke();
           }

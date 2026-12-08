@@ -7,7 +7,7 @@ export default function NotFoundPage() {
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden noise-bg">
       <Navbar />
       <main id="main-content" tabIndex={-1} className="focus:outline-none container mx-auto max-w-3xl px-6 pt-40 pb-24 text-center">
-        <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary mb-4">Error 404</p>
+        <p className="text-xs font-bold uppercase tracking-[0.3em] text-link mb-4">Error 404</p>
         <h1 className="text-3xl md:text-5xl font-black tracking-tighter uppercase mb-6">This page doesn't exist</h1>
         <p className="text-muted-foreground text-base md:text-lg mb-10">
           The link may be broken or the page may have moved.

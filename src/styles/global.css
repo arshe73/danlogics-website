@@ -14,96 +14,84 @@
 }
 
 @layer base {
+  /* Danlogics design system (light theme). Colour roles: primary = clickable only; data = teal, diagrams/icons; proof = lime, client results only; identity = logo indigo. */
   :root {
-    --background: 220 100% 99%;
-    --foreground: 230 40% 4%;
-
+    --background: 216 45% 98%;
+    --foreground: 219 57% 9%;
     --card: 0 0% 100%;
-    --card-foreground: 230 40% 4%;
-
+    --card-foreground: 219 57% 9%;
     --popover: 0 0% 100%;
-    --popover-foreground: 230 40% 4%;
-
-    --primary: 220 100% 50%;
-    --primary-foreground: 210 40% 98%;
-    --primary-glow: 220 100% 60%;
-
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 220 100% 50%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 220 100% 50%;
-
+    --popover-foreground: 219 57% 9%;
+    --primary: 223 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 223 100% 45%;
+    --secondary: 216 42% 95%;
+    --secondary-foreground: 219 57% 9%;
+    --muted: 216 42% 95%;
+    --muted-foreground: 219 22% 35%;
+    --accent: 202 82% 32%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 7 71% 44%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 217 35% 90%;
+    --input: 220 18% 56%;
+    --ring: 223 100% 50%;
+    --link: 223 100% 45%;
+    --action-hover: 223 100% 40%;
+    --action-soft: 223 100% 95%;
+    --subtle: 218 17% 45%;
+    --data: 202 82% 32%;
+    --data-soft: 201 62% 93%;
+    --proof: 81 100% 23%;
+    --proof-fill: 79 81% 42%;
+    --identity: 241 42% 36%;
+    --identity-text: 241 42% 36%;
+    --warning: 36 100% 27%;
+    --section-gray: 216 42% 95%;
     --radius: 1rem;
-
-    /* Custom Premium Tokens - Light */
-    --nordic-blue: 220 100% 50%;
-    --nordic-slate: 215 25% 10%;
-    --nordic-cyan: 190 100% 45%;
     --glass-bg: 0 0% 100% / 0.7;
     --glass-border: 215 25% 20% / 0.1;
-    --brand-lime: 84 100% 45%;
-    --brand-navy: 230 40% 15%;
-    --brand-orange: 25 95% 50%;
-    --brand-blue: 220 100% 50%;
-    --section-gray: 210 40% 98%;
-
     --font-sans: 'Geist', system-ui, -apple-system, sans-serif;
-    --font-serif: 'Lora', Georgia, serif;
     --font-mono: 'Geist Mono', 'IBM Plex Mono', monospace;
   }
 
+  /* Dark theme (default) */
   .dark {
-    --background: 230 40% 4%;
-    --foreground: 210 40% 98%;
-
-    --card: 230 40% 7%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 230 40% 4%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 220 100% 60%;
-    --primary-foreground: 210 40% 98%;
-    --primary-glow: 220 100% 70%;
-
-    --secondary: 215 25% 15%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 215 25% 10%;
-    --muted-foreground: 215 20% 65%;
-
-    --accent: 190 100% 50%;
-    --accent-foreground: 230 40% 4%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 215 25% 15%;
-    --input: 215 25% 15%;
-    --ring: 220 100% 60%;
-
-    /* Custom Premium Tokens - Dark */
-    --nordic-blue: 220 100% 60%;
-    --nordic-slate: 215 25% 10%;
-    --nordic-cyan: 190 100% 50%;
-    --glass-bg: 230 40% 7% / 0.5;
-    --glass-border: 215 25% 20% / 0.3;
-    --brand-lime: 84 100% 60%;
-    --brand-navy: 230 40% 7%;
-    --brand-orange: 25 95% 53%;
-    --brand-blue: 220 100% 60%;
-    --section-gray: 230 25% 8%;
+    --background: 221 66% 6%;
+    --foreground: 217 50% 97%;
+    --card: 219 57% 9%;
+    --card-foreground: 217 50% 97%;
+    --popover: 219 57% 9%;
+    --popover-foreground: 217 50% 97%;
+    --primary: 223 100% 57%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 222 100% 75%;
+    --secondary: 221 50% 13%;
+    --secondary-foreground: 217 50% 97%;
+    --muted: 221 50% 13%;
+    --muted-foreground: 218 24% 71%;
+    --accent: 200 75% 60%;
+    --accent-foreground: 221 66% 6%;
+    --destructive: 5 100% 72%;
+    --destructive-foreground: 221 66% 6%;
+    --border: 220 39% 19%;
+    --input: 220 26% 46%;
+    --ring: 222 100% 75%;
+    --link: 222 100% 75%;
+    --action-hover: 224 88% 53%;
+    --action-soft: 223 68% 19%;
+    --subtle: 219 19% 60%;
+    --data: 200 75% 60%;
+    --data-soft: 202 72% 14%;
+    --proof: 79 68% 54%;
+    --proof-fill: 79 81% 42%;
+    --identity: 241 41% 49%;
+    --identity-text: 241 74% 77%;
+    --warning: 38 90% 61%;
+    --section-gray: 219 57% 9%;
+    --radius: 1rem;
+    --glass-bg: 222 57% 9% / 0.6;
+    --glass-border: 220 39% 19% / 0.6;
   }
 }
 
@@ -146,7 +134,7 @@
 }
 
 .text-glow-blue {
-  @apply dark:drop-shadow-[0_0_20px_rgba(34,100,255,0.5)] drop-shadow-[0_0_10px_rgba(0,71,255,0.2)];
+  @apply dark:drop-shadow-[0_0_24px_rgba(77,179,230,0.35)];
 }
 
 .text-glow-cyan {
@@ -209,10 +197,6 @@
 }
 
 /* White text on the dark-mode primary blue needs a slightly deeper blue to reach 4.5:1 */
-.dark .bg-primary {
-  background-color: hsl(220 100% 54%);
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {

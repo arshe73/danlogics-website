@@ -53,7 +53,7 @@ export function NeuralFlowBackground({ opacity }: NeuralFlowBackgroundProps) {
     const colors = {
       blue: {
         base: isDark ? '34, 100, 255' : '0, 71, 255',
-        glow: isDark ? 'rgba(34, 100, 255, 0.4)' : 'rgba(0, 71, 255, 0.12)',
+        glow: isDark ? 'rgba(77, 179, 230, 0.4)' : 'rgba(77, 179, 230, 0.12)',
       },
       cyan: {
         base: isDark ? '0, 242, 255' : '0, 180, 255',
@@ -111,7 +111,7 @@ export function NeuralFlowBackground({ opacity }: NeuralFlowBackgroundProps) {
       if (isMobile) return;
       const step = 50;
       ctx.beginPath();
-      ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.02)' : 'rgba(0, 71, 255, 0.01)';
+      ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.02)' : 'rgba(77, 179, 230, 0.01)';
       ctx.lineWidth = 0.5;
 
       for (let x = 0; x <= canvas.width; x += step) {

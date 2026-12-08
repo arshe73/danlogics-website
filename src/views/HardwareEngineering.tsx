@@ -92,7 +92,7 @@ export default function HardwareEngineeringPage() {
           >
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-foreground/60 hover:text-primary transition-colors text-xs font-bold uppercase tracking-[0.25em] mb-12 group"
+              className="inline-flex items-center gap-2 text-foreground/60 hover:text-link transition-colors text-xs font-bold uppercase tracking-[0.25em] mb-12 group"
             >
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
               Back to Home
@@ -106,7 +106,7 @@ export default function HardwareEngineeringPage() {
           >
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-[1px] bg-primary" />
-              <span className="text-primary text-xs font-bold uppercase tracking-[0.35em]">
+              <span className="text-link text-xs font-bold uppercase tracking-[0.35em]">
                 Hardware Engineering
               </span>
             </div>
@@ -134,7 +134,7 @@ export default function HardwareEngineeringPage() {
                 transition={{ delay: i * 0.1 }}
                 className="glass-premium p-8 rounded-2xl group hover:border-primary/20 border border-transparent transition-all"
               >
-                <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-all">
+                <div className="w-14 h-14 rounded-xl bg-data-soft flex items-center justify-center text-data mb-6 group-hover:border-data/40 transition-all">
                   <service.icon className="w-7 h-7" />
                 </div>
                 <h3 className="text-xl font-bold text-foreground mb-3">{service.title}</h3>
@@ -150,7 +150,7 @@ export default function HardwareEngineeringPage() {
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="flex items-center gap-3 mb-12">
             <div className="w-10 h-[1px] bg-primary" />
-            <span className="text-primary text-xs font-bold uppercase tracking-[0.35em]">Technical Portfolio</span>
+            <span className="text-link text-xs font-bold uppercase tracking-[0.35em]">Technical Portfolio</span>
           </div>
           <div className="grid md:grid-cols-2 gap-8">
             {projects.map((project, i) => (
@@ -163,7 +163,7 @@ export default function HardwareEngineeringPage() {
                 className="glass-premium p-8 rounded-3xl border border-foreground/5 relative overflow-hidden group"
               >
                 <div className="relative z-10">
-                  <h3 className="text-2xl font-bold text-foreground mb-4 group-hover:text-primary transition-colors">{project.title}</h3>
+                  <h3 className="text-2xl font-bold text-foreground mb-4 group-hover:text-link transition-colors">{project.title}</h3>
                   <p className="text-foreground/60 leading-relaxed mb-8">{project.description}</p>
                   <div className="flex flex-wrap gap-2">
                     {project.tags.map(tag => (
@@ -183,7 +183,7 @@ export default function HardwareEngineeringPage() {
         <div className="container mx-auto px-6 max-w-6xl text-center">
           <div className="inline-flex items-center gap-3 mb-8">
             <div className="w-10 h-[1px] bg-primary" />
-            <span className="text-primary text-xs font-bold uppercase tracking-[0.35em]">Our Workflow</span>
+            <span className="text-link text-xs font-bold uppercase tracking-[0.35em]">Our Workflow</span>
             <div className="w-10 h-[1px] bg-primary" />
           </div>
           <h2 className="text-3xl md:text-5xl font-black text-foreground mb-16 uppercase tracking-tight">Engineering Lifecycle</h2>

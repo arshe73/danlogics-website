@@ -59,12 +59,13 @@ module.exports = {
   				'4': 'hsl(var(--chart-4))',
   				'5': 'hsl(var(--chart-5))'
   			},
-  			brand: {
-  				navy: 'hsl(var(--brand-navy))',
-  				orange: 'hsl(var(--brand-orange))',
-  				lime: 'hsl(var(--brand-lime))',
-  				blue: 'hsl(var(--brand-blue))'
-  			},
+  			link: 'hsl(var(--link))',
+  			subtle: 'hsl(var(--subtle))',
+  			data: { DEFAULT: 'hsl(var(--data))', soft: 'hsl(var(--data-soft))' },
+  			proof: { DEFAULT: 'hsl(var(--proof))', fill: 'hsl(var(--proof-fill))' },
+  			identity: { DEFAULT: 'hsl(var(--identity))', text: 'hsl(var(--identity-text))' },
+  			action: { hover: 'hsl(var(--action-hover))', soft: 'hsl(var(--action-soft))' },
+  			warning: 'hsl(var(--warning))',
   			section: {
   				gray: 'hsl(var(--section-gray))'
   			}
@@ -77,9 +78,6 @@ module.exports = {
   		fontFamily: {
   			sans: [
   				'var(--font-sans)'
-  			],
-  			serif: [
-  				'var(--font-serif)'
   			],
   			mono: [
   				'var(--font-mono)'

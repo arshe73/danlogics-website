@@ -105,7 +105,7 @@ export default function BookSession() {
             ].map((item) => (
               <div key={item.label} className="glass-premium rounded-xl sm:rounded-2xl p-3 sm:p-6 text-center">
                 <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-2 sm:mb-3">
-                  <item.icon className="w-4 h-4 sm:w-6 sm:h-6 text-primary" />
+                  <item.icon className="w-4 h-4 sm:w-6 sm:h-6 text-link" />
                 </div>
                 <p className="font-bold text-xs sm:text-sm text-foreground uppercase tracking-tight">{item.label}</p>
                 <p className="text-muted-foreground text-xs sm:text-xs mt-0.5 sm:mt-1">{item.sub}</p>
@@ -130,7 +130,7 @@ export default function BookSession() {
               >
                 {/* Step 1 – Session Topic */}
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary mb-4 sm:mb-6 flex items-center gap-3">
+                  <p className="text-xs font-bold uppercase tracking-[0.3em] text-link mb-4 sm:mb-6 flex items-center gap-3">
                     <span className="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-xs">1</span>
                     What would you like to discuss?
                   </p>
@@ -169,7 +169,7 @@ export default function BookSession() {
 
                 {/* Step 2 – Preferred Time */}
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary mb-4 sm:mb-6 flex items-center gap-3">
+                  <p className="text-xs font-bold uppercase tracking-[0.3em] text-link mb-4 sm:mb-6 flex items-center gap-3">
                     <span className="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-xs">2</span>
                     Preferred time slot <span className="text-foreground/60 normal-case tracking-normal font-normal ml-1">(optional)</span>
                   </p>
@@ -195,7 +195,7 @@ export default function BookSession() {
 
                 {/* Step 3 – Contact Info */}
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary mb-4 sm:mb-6 flex items-center gap-3">
+                  <p className="text-xs font-bold uppercase tracking-[0.3em] text-link mb-4 sm:mb-6 flex items-center gap-3">
                     <span className="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-xs">3</span>
                     Your details
                   </p>
@@ -315,7 +315,7 @@ export default function BookSession() {
               >
                 <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-8 relative">
                   <div className="absolute inset-0 rounded-full border-2 border-primary border-t-transparent animate-spin opacity-20" />
-                  <Check className="w-10 h-10 sm:w-12 sm:h-12 text-primary" />
+                  <Check className="w-10 h-10 sm:w-12 sm:h-12 text-link" />
                 </div>
                 <h2 className="text-3xl sm:text-4xl font-black text-foreground mb-4 uppercase">Session Requested</h2>
                 <p className="text-foreground/60 text-base sm:text-lg mb-10 max-w-md mx-auto leading-relaxed">

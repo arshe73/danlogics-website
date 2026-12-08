@@ -71,7 +71,7 @@ export function Industries() {
               key={industry.title}
               className="snap-start shrink-0 w-[72vw] group relative bg-foreground/[0.03] border border-foreground/[0.05] rounded-2xl p-5 flex flex-col"
             >
-              <div className="w-11 h-11 rounded-xl bg-foreground/[0.03] border border-foreground/5 flex items-center justify-center text-primary mb-4 shadow-lg">
+              <div className="w-11 h-11 rounded-xl bg-foreground/[0.03] border border-foreground/5 flex items-center justify-center text-data mb-4 shadow-lg">
                 <industry.icon className="w-5 h-5" />
               </div>
               <h3 className="text-base font-black text-foreground mb-2 tracking-tighter uppercase">{industry.title}</h3>
@@ -91,10 +91,10 @@ export function Industries() {
               transition={{ delay: index * 0.1, duration: 0.8 }}
               className="group relative bg-background/80 sm:bg-background/40 sm:backdrop-blur-xl p-5 sm:p-10 h-full flex flex-col hover:bg-primary/[0.03] transition-colors duration-500"
             >
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-foreground/[0.03] border border-foreground/5 flex items-center justify-center text-primary mb-6 sm:mb-10 group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-700 shadow-xl">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-foreground/[0.03] border border-foreground/5 flex items-center justify-center text-data mb-6 sm:mb-10 group-hover:scale-110 group-hover:border-data/40 transition-all duration-700 shadow-xl">
                 <industry.icon className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-black text-foreground group-hover:text-primary-glow mb-4 tracking-tighter uppercase transition-colors">
+              <h3 className="text-xl font-black text-foreground group-hover:text-link mb-4 tracking-tighter uppercase transition-colors">
                 {industry.title}
               </h3>
               <p className="text-muted-foreground group-hover:text-foreground transition-colors duration-500 font-medium text-xs leading-relaxed flex-1">

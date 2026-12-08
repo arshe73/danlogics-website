@@ -22,7 +22,7 @@ export function Hero() {
     <section
       aria-labelledby="hero-heading"
       className="relative flex items-center justify-center overflow-hidden transition-colors duration-500 noise-bg min-h-[80svh] sm:min-h-screen"
-      style={{ backgroundColor: '#050d1a' }}
+      style={{ backgroundColor: '#050B18' }}
     >
       <div className="absolute inset-0 z-0" aria-hidden="true">
         <img
@@ -32,18 +32,18 @@ export function Hero() {
           className="w-full h-full object-cover object-center motion-reduce:!animate-none"
           style={{ animation: 'heroZoom 12s ease-in-out infinite alternate', minHeight: '100%', minWidth: '100%' }}
         />
-        <div className="absolute inset-0" style={{ background: 'rgba(5, 13, 26, 0.72)' }} />
+        <div className="absolute inset-0" style={{ background: 'rgba(5, 11, 24, 0.72)' }} />
         <div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(ellipse at 50% 65%, transparent 20%, rgba(5,13,26,0.92) 85%)' }}
+          style={{ background: 'radial-gradient(ellipse at 50% 65%, transparent 20%, rgba(5, 11, 24,0.92) 85%)' }}
         />
         <div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(circle at 50% 40%, rgba(0, 71, 255, 0.1) 0%, transparent 60%)' }}
+          style={{ background: 'radial-gradient(circle at 50% 40%, rgba(77, 179, 230, 0.1) 0%, transparent 60%)' }}
         />
         <div
           className="absolute inset-0 sm:hidden"
-          style={{ background: 'radial-gradient(ellipse at center, transparent 35%, rgba(5,13,26,0.95) 100%)' }}
+          style={{ background: 'radial-gradient(ellipse at center, transparent 35%, rgba(5, 11, 24,0.95) 100%)' }}
         />
       </div>
 
@@ -51,17 +51,17 @@ export function Hero() {
       <div
         aria-hidden="true"
         className="absolute top-[5%] left-[5%] w-[35%] h-[35%] rounded-full pointer-events-none hidden md:block"
-        style={{ background: 'rgba(0,71,255,0.06)', filter: 'blur(140px)' }}
+        style={{ background: 'rgba(77, 179, 230,0.06)', filter: 'blur(140px)' }}
       />
       <div
         aria-hidden="true"
         className="absolute bottom-[5%] right-[5%] w-[35%] h-[35%] rounded-full pointer-events-none hidden md:block"
-        style={{ background: 'rgba(0,71,255,0.04)', filter: 'blur(140px)' }}
+        style={{ background: 'rgba(77, 179, 230,0.04)', filter: 'blur(140px)' }}
       />
       <div
         aria-hidden="true"
         className="absolute top-[20%] left-[10%] w-[60%] h-[30%] rounded-full pointer-events-none sm:hidden"
-        style={{ background: 'rgba(0,71,255,0.08)', filter: 'blur(100px)' }}
+        style={{ background: 'rgba(77, 179, 230,0.08)', filter: 'blur(100px)' }}
       />
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10 w-full">
@@ -105,7 +105,7 @@ export function Hero() {
                   animate={{ y: '0%', opacity: 1 }}
                   exit={{ y: '-110%', opacity: 0 }}
                   transition={{ duration: 1.2, ease }}
-                  className="text-primary text-glow-blue block"
+                  className="text-data text-glow-blue block"
                 >
                   {words[index]}
                 </motion.span>
@@ -118,7 +118,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.45, ease }}
             className="text-xs sm:text-sm md:text-base font-bold tracking-[0.18em] sm:tracking-[0.28em] uppercase mb-8 sm:mb-10 md:mb-12 max-w-[90%] sm:max-w-none mx-auto leading-relaxed"
-            style={{ color: '#8fb0ff' }}
+            style={{ color: 'hsl(var(--muted-foreground))' }}
           >
             AI Engineering, Hardware Innovation &amp; Scalable Software Development
           </motion.p>
@@ -131,7 +131,7 @@ export function Hero() {
           >
             <Link
               to="/initialize"
-              className="group relative w-full sm:w-auto px-7 py-3.5 bg-primary text-primary-foreground font-bold rounded-xl transition-all duration-300 hover:shadow-[0_0_28px_rgba(0,71,255,0.5)] hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
+              className="group relative w-full sm:w-auto px-7 py-3.5 bg-primary text-data-foreground font-bold rounded-xl transition-all duration-300 hover:shadow-[0_0_28px_rgba(37,99,255,0.55)] hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
             >
               <span className="text-xs uppercase tracking-widest">Let's Build Something</span>
               <ArrowRight aria-hidden="true" className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />

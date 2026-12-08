@@ -41,7 +41,7 @@ export function TrustBar() {
           {duplicatedClients.map((name, idx) => (
             <div key={idx} className="flex items-center gap-3 group opacity-60 hover:opacity-100 transition-opacity duration-300">
               <div className="w-1 h-1 rounded-full bg-primary/40 flex-shrink-0" />
-              <span className="text-xs sm:text-xs md:text-sm font-black tracking-[0.3em] uppercase whitespace-nowrap text-foreground group-hover:text-primary transition-colors duration-300">
+              <span className="text-xs sm:text-xs md:text-sm font-black tracking-[0.3em] uppercase whitespace-nowrap text-foreground group-hover:text-link transition-colors duration-300">
                 {name}
               </span>
             </div>

@@ -39,7 +39,7 @@ function VideoCard({ review }: { review: (typeof reviews)[number] }) {
       style={{
         borderRadius: '1.5rem',
         border: '1px solid rgba(255,255,255,0.07)',
-        boxShadow: playing ? '0 0 40px rgba(0,71,255,0.25), 0 20px 60px rgba(0,0,0,0.5)' : '0 8px 40px rgba(0,0,0,0.4)',
+        boxShadow: playing ? '0 0 40px rgba(77, 179, 230,0.25), 0 20px 60px rgba(0,0,0,0.5)' : '0 8px 40px rgba(0,0,0,0.4)',
         background: '#0a1120',
       }}
     >
@@ -58,7 +58,7 @@ function VideoCard({ review }: { review: (typeof reviews)[number] }) {
         <div
           aria-hidden="true"
           className="absolute inset-0 transition-opacity duration-300 pointer-events-none"
-          style={{ background: 'rgba(5,13,26,0.4)', opacity: playing ? 0 : 1 }}
+          style={{ background: 'rgba(5, 11, 24,0.4)', opacity: playing ? 0 : 1 }}
         />
         {/* One real button covers the card: works with mouse, touch and keyboard */}
         <button
@@ -74,8 +74,8 @@ function VideoCard({ review }: { review: (typeof reviews)[number] }) {
             }`}
             style={
               playing
-                ? { background: 'rgba(5,13,26,0.6)', backdropFilter: 'blur(8px)' }
-                : { background: 'hsl(var(--primary))', boxShadow: '0 0 0 8px rgba(0,71,255,0.15), 0 8px 32px rgba(0,71,255,0.5)' }
+                ? { background: 'rgba(5, 11, 24,0.6)', backdropFilter: 'blur(8px)' }
+                : { background: 'hsl(var(--primary))', boxShadow: '0 0 0 8px rgba(77, 179, 230,0.15), 0 8px 32px rgba(77, 179, 230,0.5)' }
             }
           >
             {playing ? <Pause className="w-5 h-5 fill-white text-white" /> : <Play className="w-5 h-5 fill-white text-white ml-1" />}
@@ -102,7 +102,7 @@ export function VideoReviews() {
               viewport={{ once: true }}
               className="inline-flex items-center gap-3 glass-morphism px-4 py-2 rounded-full mb-5"
             >
-              <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-primary" />
+              <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-link" />
               <span className="text-xs font-bold uppercase tracking-[0.3em] text-foreground/70">Client Success</span>
             </motion.div>
             <h2

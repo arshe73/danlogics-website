@@ -14,7 +14,7 @@ const focusAreas = [
       'We design and deploy neural architectures, machine learning pipelines, and intelligent automation systems that transform how enterprises make decisions. From predictive analytics to autonomous workflows, we build AI that works in production — reliably, securely, and at scale.',
     capabilities: ['Neural network architecture', 'Predictive analytics pipelines', 'Automated decision systems', 'NLP & computer vision', 'MLOps & model lifecycle'],
     link: '/solutions/ai-solutions',
-    color: 'from-blue-600/10 to-primary/5',
+    color: 'from-data/10 to-transparent',
   },
   {
     icon: Layers,
@@ -24,7 +24,7 @@ const focusAreas = [
       'Generic SaaS tools hit ceilings. We build bespoke software platforms tailored to your operational logic — from multi-tenant SaaS architectures and enterprise ERPs to real-time data platforms and API ecosystems designed for long-term scalability.',
     capabilities: ['Enterprise SaaS architecture', 'API-first platform design', 'Microservices & event-driven systems', 'Database design & optimization', 'DevOps & CI/CD pipelines'],
     link: '/solutions/software-engineering',
-    color: 'from-indigo-600/10 to-primary/5',
+    color: 'from-data/10 to-transparent',
   },
   {
     icon: Zap,
@@ -34,7 +34,7 @@ const focusAreas = [
       'We bridge embedded systems and digital software to create seamless hardware-software products. From IoT sensor networks and industrial control systems to smart devices and automation rigs, we design and prototype integrated solutions that operate in the real world.',
     capabilities: ['Embedded firmware engineering', 'PCB & circuit design', 'IoT device ecosystems', 'Industrial automation systems', 'Hardware-software integration'],
     link: '/solutions/hardware-engineering',
-    color: 'from-orange-500/10 to-primary/5',
+    color: 'from-data/10 to-transparent',
   },
   {
     icon: Database,
@@ -44,7 +44,7 @@ const focusAreas = [
       'Modern enterprises require infrastructure that scales without friction. We architect cloud-native systems, multi-region deployments, and secure data platforms engineered for absolute availability — whether handling thousands or millions of users.',
     capabilities: ['Cloud-native architecture (AWS/GCP/Azure)', 'Multi-region high-availability systems', 'Security & compliance engineering', 'Data warehousing & pipelines', 'Infrastructure-as-code'],
     link: '/solutions/software-engineering',
-    color: 'from-emerald-600/10 to-primary/5',
+    color: 'from-data/10 to-transparent',
   },
   {
     icon: Layout,
@@ -54,7 +54,7 @@ const focusAreas = [
       'Premium design is not decoration — it is strategy. We apply Nordic design principles and rigorous systems thinking to create digital products that users love and organizations trust. From UX research to pixel-perfect interfaces, design is embedded in every layer of our process.',
     capabilities: ['UX research & user testing', 'Design systems & component libraries', 'Interactive prototyping', 'Brand identity & visual language', 'Accessibility engineering'],
     link: '/solutions/product-design',
-    color: 'from-rose-500/10 to-primary/5',
+    color: 'from-data/10 to-transparent',
   },
   {
     icon: Globe,
@@ -64,7 +64,7 @@ const focusAreas = [
       'Complex technology decisions require experienced guidance. Our executive consultants work directly with your leadership to assess technical debt, define architecture roadmaps, evaluate build vs. buy tradeoffs, and structure engineering organizations that ship.',
     capabilities: ['Technology stack advisory', 'Architecture & systems audits', 'Digital transformation roadmaps', 'Engineering team structuring', 'CTO-level advisory'],
     link: '/initialize',
-    color: 'from-violet-600/10 to-primary/5',
+    color: 'from-data/10 to-transparent',
   },
 ];
 
@@ -117,11 +117,11 @@ export default function FocusAreas() {
                   <div>
                     {/* Header */}
                     <div className="flex items-start gap-4 sm:gap-6 mb-5 sm:mb-8">
-                      <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0 group-hover:bg-primary group-hover:text-white transition-all duration-500">
+                      <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl bg-data-soft border border-data/20 flex items-center justify-center text-data shrink-0 group-hover:border-data/40 transition-all duration-500">
                         <area.icon className="w-6 h-6 sm:w-8 sm:h-8" />
                       </div>
                       <div>
-                        <p className="text-primary text-xs font-bold uppercase tracking-[0.3em] mb-1">{area.tagline}</p>
+                        <p className="text-link text-xs font-bold uppercase tracking-[0.3em] mb-1">{area.tagline}</p>
                         <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-foreground uppercase tracking-tight leading-tight">
                           {area.label}
                         </h2>

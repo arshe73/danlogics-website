@@ -78,11 +78,11 @@ export function WhoWeHelp() {
               transition={{ delay: index * 0.1 }}
               className="flex items-center gap-6 group p-4 rounded-2xl hover:bg-foreground/5 transition-all duration-500"
             >
-              <div className="w-12 h-12 rounded-xl bg-foreground/[0.03] border border-foreground/5 flex items-center justify-center text-primary group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-500 shadow-lg">
+              <div className="w-12 h-12 rounded-xl bg-foreground/[0.03] border border-foreground/5 flex items-center justify-center text-data group-hover:scale-110 group-hover:border-data/40 transition-all duration-500 shadow-lg">
                 <area.icon className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <h3 className="text-sm font-black text-foreground tracking-tight uppercase group-hover:text-primary transition-colors">
+                <h3 className="text-sm font-black text-foreground tracking-tight uppercase group-hover:text-link transition-colors">
                   {area.label}
                 </h3>
                 <p className="text-muted-foreground font-medium text-xs leading-relaxed max-w-xs group-hover:text-foreground transition-colors uppercase tracking-widest">

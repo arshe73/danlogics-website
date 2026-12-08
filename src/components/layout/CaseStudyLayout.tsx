@@ -69,7 +69,7 @@ export function CaseStudyLayout({ data }: Props) {
           >
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-foreground/60 hover:text-primary transition-colors text-xs font-bold uppercase tracking-[0.25em] mb-12 group"
+              className="inline-flex items-center gap-2 text-foreground/60 hover:text-link transition-colors text-xs font-bold uppercase tracking-[0.25em] mb-12 group"
             >
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
               Back to Case Studies
@@ -83,7 +83,7 @@ export function CaseStudyLayout({ data }: Props) {
           >
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-[1px] bg-primary" />
-              <span className="text-primary text-xs font-bold uppercase tracking-[0.35em]">
+              <span className="text-link text-xs font-bold uppercase tracking-[0.35em]">
                 {data.category}
               </span>
             </div>
@@ -132,7 +132,7 @@ export function CaseStudyLayout({ data }: Props) {
                 transition={{ delay: i * 0.08 }}
                 className="text-center"
               >
-                <div className="text-4xl md:text-5xl font-black text-primary tracking-tight mb-2">
+                <div className="text-4xl md:text-5xl font-black text-proof tracking-tight mb-2 tabular-nums">
                   {metric.value}
                 </div>
                 <div className="text-foreground/60 text-xs font-bold uppercase tracking-[0.25em]">
@@ -149,7 +149,7 @@ export function CaseStudyLayout({ data }: Props) {
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="grid lg:grid-cols-[1fr_2fr] gap-16 items-start">
             <div>
-              <div className="flex items-center gap-2 text-primary mb-4">
+              <div className="flex items-center gap-2 text-link mb-4">
                 <div className="w-8 h-[1px] bg-primary" />
                 <span className="text-xs font-bold uppercase tracking-[0.35em]">Overview</span>
               </div>
@@ -202,7 +202,7 @@ export function CaseStudyLayout({ data }: Props) {
               viewport={{ once: true }}
               className="glass-premium rounded-3xl p-10 border border-primary/10"
             >
-              <div className="flex items-center gap-2 text-primary mb-6">
+              <div className="flex items-center gap-2 text-link mb-6">
                 <div className="w-6 h-[1px] bg-primary" />
                 <span className="text-xs font-bold uppercase tracking-[0.35em]">Our Solution</span>
               </div>
@@ -225,7 +225,7 @@ export function CaseStudyLayout({ data }: Props) {
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-[1px] bg-primary" />
-            <span className="text-primary text-xs font-bold uppercase tracking-[0.35em]">Execution</span>
+            <span className="text-link text-xs font-bold uppercase tracking-[0.35em]">Execution</span>
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-16">
             How We Delivered It
@@ -242,12 +242,12 @@ export function CaseStudyLayout({ data }: Props) {
                 className="grid lg:grid-cols-[120px_1fr] gap-8 py-10 border-t border-foreground/5 group hover:border-primary/20 transition-colors"
               >
                 <div>
-                  <span className="text-6xl font-black text-foreground/5 group-hover:text-primary/10 transition-colors leading-none">
+                  <span className="text-6xl font-black text-foreground/5 group-hover:text-link/10 transition-colors leading-none">
                     {phase.number}
                   </span>
                 </div>
                 <div className="flex flex-col md:flex-row md:items-start md:gap-12">
-                  <h3 className="text-foreground font-bold text-xl mb-3 md:mb-0 md:w-56 flex-shrink-0 group-hover:text-primary transition-colors">
+                  <h3 className="text-foreground font-bold text-xl mb-3 md:mb-0 md:w-56 flex-shrink-0 group-hover:text-link transition-colors">
                     {phase.title}
                   </h3>
                   <p className="text-foreground/60 leading-relaxed">{phase.description}</p>
@@ -268,7 +268,7 @@ export function CaseStudyLayout({ data }: Props) {
             {data.technologies.map((tech) => (
               <span
                 key={tech}
-                className="px-4 py-2 rounded-full glass-premium text-xs font-bold text-foreground/60 hover:text-primary hover:border-primary/20 border border-foreground/5 transition-colors"
+                className="px-4 py-2 rounded-full glass-premium text-xs font-bold text-foreground/60 hover:text-link hover:border-primary/20 border border-foreground/5 transition-colors"
               >
                 {tech}
               </span>
@@ -282,7 +282,7 @@ export function CaseStudyLayout({ data }: Props) {
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="grid lg:grid-cols-[1fr_2fr] gap-16 items-start">
             <div>
-              <div className="flex items-center gap-2 text-primary mb-4">
+              <div className="flex items-center gap-2 text-link mb-4">
                 <div className="w-8 h-[1px] bg-primary" />
                 <span className="text-xs font-bold uppercase tracking-[0.35em]">Results</span>
               </div>
@@ -312,7 +312,7 @@ export function CaseStudyLayout({ data }: Props) {
               viewport={{ once: true }}
               className="glass-premium rounded-3xl p-12 md:p-16 border border-primary/10"
             >
-              <div className="text-primary text-5xl font-black mb-8 leading-none">"</div>
+              <div className="text-identity-text text-5xl font-black mb-8 leading-none">"</div>
               <p className="text-foreground text-xl md:text-2xl font-light leading-relaxed mb-10 italic">
                 {data.testimonial.quote}
               </p>

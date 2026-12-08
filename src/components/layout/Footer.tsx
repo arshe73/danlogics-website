@@ -55,10 +55,10 @@ export function Footer() {
           <div className="lg:col-span-2">
             <h4 className="font-bold mb-4 lg:mb-5 text-foreground/60 uppercase tracking-[0.3em] text-xs">Capabilities</h4>
             <ul className="space-y-3 text-muted-foreground text-xs font-bold uppercase tracking-widest">
-              <li><Link to="/solutions/ai-solutions" className="hover:text-primary transition-colors">AI & Automation</Link></li>
-              <li><Link to="/solutions/software-engineering" className="hover:text-primary transition-colors">Software Engineering</Link></li>
-              <li><Link to="/solutions/hardware-engineering" className="hover:text-primary transition-colors">Hardware Innovation</Link></li>
-              <li><Link to="/solutions/product-design" className="hover:text-primary transition-colors">Product Design</Link></li>
+              <li><Link to="/solutions/ai-solutions" className="hover:text-link transition-colors">AI & Automation</Link></li>
+              <li><Link to="/solutions/software-engineering" className="hover:text-link transition-colors">Software Engineering</Link></li>
+              <li><Link to="/solutions/hardware-engineering" className="hover:text-link transition-colors">Hardware Innovation</Link></li>
+              <li><Link to="/solutions/product-design" className="hover:text-link transition-colors">Product Design</Link></li>
             </ul>
           </div>
 
@@ -66,11 +66,11 @@ export function Footer() {
           <div className="lg:col-span-2">
             <h4 className="font-bold mb-4 lg:mb-5 text-foreground/60 uppercase tracking-[0.3em] text-xs">Company</h4>
             <ul className="space-y-3 text-muted-foreground text-xs font-bold uppercase tracking-[0.15em]">
-              <li><Link to="/focus-areas" className="hover:text-primary transition-colors">Focus Areas</Link></li>
-              <li><Link to="/" hash="who-we-are" className="hover:text-primary transition-colors">Our Team</Link></li>
-              <li><Link to="/" hash="work" className="hover:text-primary transition-colors">Case Studies</Link></li>
-              <li><Link to="/book-session" className="hover:text-primary transition-colors">Book CEO Session</Link></li>
-              <li><Link to="/initialize" className="hover:text-primary transition-colors">Start a Project</Link></li>
+              <li><Link to="/focus-areas" className="hover:text-link transition-colors">Focus Areas</Link></li>
+              <li><Link to="/" hash="who-we-are" className="hover:text-link transition-colors">Our Team</Link></li>
+              <li><Link to="/" hash="work" className="hover:text-link transition-colors">Case Studies</Link></li>
+              <li><Link to="/book-session" className="hover:text-link transition-colors">Book CEO Session</Link></li>
+              <li><Link to="/initialize" className="hover:text-link transition-colors">Start a Project</Link></li>
             </ul>
           </div>
 
@@ -86,11 +86,11 @@ export function Footer() {
                 Brønshøj,<br />
                 Copenhagen, Denmark
               </p>
-              <a href="tel:+4581181664" className="text-primary font-bold text-xs tracking-widest uppercase flex items-center gap-2 group/link mb-2 block">
+              <a href="tel:+4581181664" className="text-link font-bold text-xs tracking-widest uppercase flex items-center gap-2 group/link mb-2 block">
                 +45 81 18 16 64
                 <ArrowRight className="w-3 h-3 group-hover/link:translate-x-1 transition-transform" />
               </a>
-              <a href="mailto:info@danlogics.com" className="text-primary font-bold text-xs tracking-widest uppercase flex items-center gap-2 group/link">
+              <a href="mailto:info@danlogics.com" className="text-link font-bold text-xs tracking-widest uppercase flex items-center gap-2 group/link">
                 info@danlogics.com
                 <ArrowRight className="w-3 h-3 group-hover/link:translate-x-1 transition-transform" />
               </a>
@@ -107,7 +107,7 @@ export function Footer() {
                 14, First Floor, Syed Ashiq Hussain Road,<br />
                 Shama Chowk, Lahore, Pakistan
               </p>
-              <a href="mailto:info@danlogics.com" className="text-primary font-bold text-xs tracking-widest uppercase flex items-center gap-2 group/link">
+              <a href="mailto:info@danlogics.com" className="text-link font-bold text-xs tracking-widest uppercase flex items-center gap-2 group/link">
                 info@danlogics.com
                 <ArrowRight className="w-3 h-3 group-hover/link:translate-x-1 transition-transform" />
               </a>

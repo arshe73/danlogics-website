@@ -99,7 +99,7 @@ export function CaseStudies() {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="flex items-center gap-2 text-primary mb-4"
+              className="flex items-center gap-2 text-link mb-4"
             >
               <div className="w-12 h-[1px] bg-primary" />
               <span className="text-xs font-bold uppercase tracking-[0.3em]">Our Track Record</span>
@@ -175,30 +175,31 @@ export function CaseStudies() {
                   <div className="flex flex-col flex-1 p-5 sm:p-7">
 
                     {/* Category */}
-                    <span className="text-primary font-bold tracking-[0.2em] uppercase text-xs mb-3 block">
+                    <span className="text-data font-bold tracking-[0.2em] uppercase text-xs mb-3 block">
                       {study.category}
                     </span>
 
                     {/* Title */}
-                    <h3 className="text-foreground text-xl sm:text-2xl font-bold leading-tight mb-4 group-hover:text-primary transition-colors duration-500">
+                    <h3 className="text-foreground text-xl sm:text-2xl font-bold leading-tight mb-4 group-hover:text-link transition-colors duration-500">
                       {study.title}
                     </h3>
 
                     {/* Challenge & Solution bullets */}
                     <ul className="space-y-2 mb-5 flex-1">
                       <li className="flex gap-2 text-sm text-muted-foreground leading-relaxed">
-                        <span className="text-primary font-bold shrink-0 mt-0.5">↳</span>
+                        <span className="text-data font-bold shrink-0 mt-0.5">↳</span>
                         <span><span className="text-foreground/60 font-semibold">Challenge: </span>{study.challenge}</span>
                       </li>
                       <li className="flex gap-2 text-sm text-muted-foreground leading-relaxed">
-                        <span className="text-primary font-bold shrink-0 mt-0.5">↳</span>
+                        <span className="text-data font-bold shrink-0 mt-0.5">↳</span>
                         <span><span className="text-foreground/60 font-semibold">Solution: </span>{study.solution}</span>
                       </li>
                     </ul>
 
                     {/* Result stat */}
-                    <div className="pt-4 border-t border-foreground/5">
-                      <p className="text-primary font-bold text-xs uppercase tracking-widest mb-1">
+                    <div className="pt-4 border-t border-proof-fill/30">
+                      <p className="text-proof font-bold text-xs uppercase tracking-widest mb-1 flex items-center gap-2">
+                        <span aria-hidden="true" className="w-2 h-2 rounded-full bg-proof-fill" />
                         Impact Result
                       </p>
                       <p className="text-foreground text-base font-bold leading-tight tracking-tight mb-4 transition-colors duration-500">

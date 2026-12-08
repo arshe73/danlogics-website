@@ -68,7 +68,7 @@ export function Navbar() {
             style={
               solid
                 ? {
-                    background: 'rgba(5, 13, 26, 0.85)',
+                    background: 'rgba(5, 11, 24, 0.85)',
                     backdropFilter: 'blur(20px)',
                     WebkitBackdropFilter: 'blur(20px)',
                     border: '1px solid rgba(255,255,255,0.08)',
@@ -175,7 +175,7 @@ export function Navbar() {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
             className="fixed inset-0 z-[60] lg:hidden overflow-y-auto"
-            style={{ background: 'rgba(5, 13, 26, 0.97)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)' }}
+            style={{ background: 'rgba(5, 11, 24, 0.97)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)' }}
           >
             <div className="flex items-center justify-between px-6 pt-5 pb-6" style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
               <Link to="/" onClick={() => setIsMobileMenuOpen(false)} aria-label="Danlogics — home">
@@ -194,7 +194,7 @@ export function Navbar() {
             </div>
 
             <div className="flex flex-col gap-6 max-w-lg mx-auto px-6 pt-8 pb-10">
-              <span className="text-primary font-bold uppercase tracking-[0.4em] text-xs mb-2" aria-hidden="true">
+              <span className="text-link font-bold uppercase tracking-[0.4em] text-xs mb-2" aria-hidden="true">
                 Navigation
               </span>
               <ul className="flex flex-col gap-4">
@@ -211,12 +211,12 @@ export function Navbar() {
                         to={to}
                         hash={hash}
                         onClick={() => setIsMobileMenuOpen(false)}
-                        className="text-3xl sm:text-4xl font-black uppercase tracking-tighter transition-colors flex items-center justify-between group text-white/90 hover:text-primary py-1"
+                        className="text-3xl sm:text-4xl font-black uppercase tracking-tighter transition-colors flex items-center justify-between group text-white/90 hover:text-link py-1"
                       >
                         {item.name}
                         <ArrowRight
                           aria-hidden="true"
-                          className="w-6 h-6 opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all text-primary"
+                          className="w-6 h-6 opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all text-link"
                         />
                       </Link>
                     </motion.li>

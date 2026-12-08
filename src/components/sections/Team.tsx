@@ -53,10 +53,10 @@ function TeamCard({ member }: { member: typeof team[0] }) {
       </div>
 
       <div className="px-1">
-        <h3 className="text-lg sm:text-xl font-bold text-foreground mb-0.5 leading-tight group-hover:text-primary transition-colors">
+        <h3 className="text-lg sm:text-xl font-bold text-foreground mb-0.5 leading-tight group-hover:text-link transition-colors">
           {member.name}
         </h3>
-        <p className="text-primary font-bold text-xs uppercase tracking-widest mb-2">{member.role}</p>
+        <p className="text-identity-text font-bold text-xs uppercase tracking-widest mb-2">{member.role}</p>
         <p className="text-muted-foreground text-xs leading-relaxed max-w-[200px]">
           {member.bio}
         </p>

@@ -265,7 +265,7 @@ export default function InitializePage() {
                           <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${
                             selections[currentStep] === option.id
                               ? 'bg-white/20'
-                              : 'bg-primary/5 text-primary'
+                              : 'bg-primary/5 text-link'
                           }`}>
                             {option.icon ? <option.icon className="w-6 h-6" /> : <Rocket className="w-6 h-6" />}
                           </div>
@@ -331,7 +331,7 @@ export default function InitializePage() {
               >
                 <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-8 relative">
                   <div className="absolute inset-0 rounded-full border-2 border-primary border-t-transparent animate-spin opacity-20" />
-                  <Rocket className="w-12 h-12 text-primary" />
+                  <Rocket className="w-12 h-12 text-link" />
                 </div>
                 <h2 className="text-4xl font-black text-foreground mb-4 uppercase italic">Systems Initiated</h2>
                 <p className="text-foreground/60 text-lg mb-12 max-w-md mx-auto leading-relaxed">

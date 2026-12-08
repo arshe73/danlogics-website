@@ -74,7 +74,7 @@ export function Contact() {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="flex items-center gap-2 text-primary mb-4"
+              className="flex items-center gap-2 text-link mb-4"
             >
               <div className="w-12 h-[1px] bg-primary" />
               <span className="text-xs font-bold uppercase tracking-[0.3em]">Get in Touch</span>
@@ -93,12 +93,12 @@ export function Contact() {
             <div className="grid gap-5 sm:gap-6 mb-8 sm:mb-10">
               {contactInfo.map((info) => (
                 <div key={info.label} className="flex items-center gap-5 group">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl glass-premium flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-500 shrink-0">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl glass-premium flex items-center justify-center text-data group-hover:border-data/40 transition-all duration-500 shrink-0">
                     <info.icon className="w-5 h-5 sm:w-6 sm:h-6" />
                   </div>
                   <div>
                     {info.href ? (
-                      <a href={info.href} className="text-foreground font-bold text-base sm:text-lg mb-0.5 hover:text-primary transition-colors block">
+                      <a href={info.href} className="text-foreground font-bold text-base sm:text-lg mb-0.5 hover:text-link transition-colors block">
                         {info.value}
                       </a>
                     ) : (

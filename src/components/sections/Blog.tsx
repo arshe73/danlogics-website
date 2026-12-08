@@ -32,7 +32,7 @@ export function Blog() {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="flex items-center gap-2 text-primary mb-3 sm:mb-4"
+              className="flex items-center gap-2 text-link mb-3 sm:mb-4"
             >
               <div className="w-12 h-[1px] bg-primary" />
               <span className="text-xs font-bold uppercase tracking-[0.3em]">Thought Leadership</span>
@@ -67,16 +67,16 @@ export function Blog() {
                   alt={post.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
-                <div className="absolute top-4 left-4 px-3 py-1 rounded-full glass-premium text-xs font-bold uppercase tracking-widest text-primary">
+                <div className="absolute top-4 left-4 px-3 py-1 rounded-full glass-premium text-xs font-bold uppercase tracking-widest text-link">
                   {post.category}
                 </div>
               </div>
               <div className="p-4 flex flex-col flex-1">
                 <p className="text-muted-foreground font-medium text-xs mb-2">{post.date}</p>
-                <h3 className="text-sm font-bold text-foreground mb-3 leading-snug group-hover:text-primary transition-colors flex-1">
+                <h3 className="text-sm font-bold text-foreground mb-3 leading-snug group-hover:text-link transition-colors flex-1">
                   {post.title}
                 </h3>
-                <a href="#" className="text-primary font-bold text-xs uppercase tracking-widest flex items-center gap-2 group/link">
+                <a href="#" className="text-link font-bold text-xs uppercase tracking-widest flex items-center gap-2 group/link">
                   Read Article
                   <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />
                 </a>
@@ -103,7 +103,7 @@ export function Blog() {
                   alt={post.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
-                <div className="absolute top-6 left-6 px-3 py-1 rounded-full glass-premium text-xs font-bold uppercase tracking-widest text-primary">
+                <div className="absolute top-6 left-6 px-3 py-1 rounded-full glass-premium text-xs font-bold uppercase tracking-widest text-link">
                   {post.category}
                 </div>
               </div>
@@ -111,12 +111,12 @@ export function Blog() {
                 <p className="text-muted-foreground font-medium text-xs mb-4">
                   {post.date}
                 </p>
-                <h3 className="text-xl font-bold text-foreground mb-4 leading-snug group-hover:text-primary transition-colors flex-1">
+                <h3 className="text-xl font-bold text-foreground mb-4 leading-snug group-hover:text-link transition-colors flex-1">
                   {post.title}
                 </h3>
                 <a
                   href="#"
-                  className="text-primary font-bold text-xs uppercase tracking-widest flex items-center gap-2 group/link"
+                  className="text-link font-bold text-xs uppercase tracking-widest flex items-center gap-2 group/link"
                 >
                   Read Article
                   <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
